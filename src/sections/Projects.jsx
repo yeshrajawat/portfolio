@@ -2,6 +2,15 @@ import { ArrowUpRight,Github} from "lucide-react";
 import { AnimatedBorderButton } from "../components/AnimatedBorderButton";
 const projects = [
   {
+    title: "JSONPort",
+    description:
+      "A fast, privacy-first JSON toolkit: explore, validate, format and diff JSON, convert to CSV, decode JWTs, and encode Base64 and URLs. Everything runs in the browser, so no data is sent to a server.",
+    image: "/project/jsonport.png",
+    tags: ["React", "Vite", "Monaco Editor", "JavaScript"],
+    link: "https://jsonport.in",
+    github: "https://github.com/yeshrajawat/jsonport",
+  },
+  {
     title: "Fintech Dashboard",
     description:
       "A comprehensive financial analytics platform with real-time data visualization, portfolio management, and AI-powered insights.",
