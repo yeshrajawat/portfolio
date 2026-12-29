@@ -1,9 +1,8 @@
 ---
-import { Image } from 'astro:assets';
 import CopyEmail from './CopyEmail.astro';
 import GitHubIcon from '@/assets/icons/github.svg';
 import LinkedInIcon from '@/assets/icons/linkedin.svg';
-import photo from '@/assets/yesh.png';
+import Logo from '@/assets/logo.svg';
 import { site } from '@/data/site';
 
 const isHome = Astro.url.pathname === '/';
@@ -12,11 +11,11 @@ const isHome = Astro.url.pathname === '/';
 <footer
   id="contact"
   class:list={[
-    'band flex flex-wrap content-center items-center justify-between gap-10 bg-accent-field text-white',
+    'band flex flex-col justify-center gap-10 bg-accent-field text-white md:flex-row md:items-center md:justify-start',
     isHome && 'page',
   ]}
 >
-  <div class="flex min-w-0 flex-[999_1_32rem] flex-col gap-7">
+  <div class="flex flex-col gap-7 md:max-w-[68%]">
     <h2 class:list={['display', isHome ? 'text-hero' : 'text-section']}>Hiring for backend or AI work? Get in touch.</h2>
     <div class="flex flex-wrap items-center gap-x-6 gap-y-3">
       {
@@ -33,12 +32,15 @@ const isHome = Astro.url.pathname === '/';
       <a href={site.github} target="_blank" rel="noopener" class="text-link gap-2.5"><GitHubIcon width={24} height={24} aria-hidden="true" />GitHub</a>
     </div>
   </div>
-  <Image
-    src={photo}
-    alt={site.name}
-    width={360}
-    height={450}
-    fit="cover"
-    class:list={['h-auto rounded-[0.875rem]', isHome ? 'w-[clamp(11.25rem,18vw,17.5rem)]' : 'w-45']}
-  />
+  <div class="flex items-center justify-center md:grow" aria-hidden="true">
+    <div
+      class:list={[
+        'flex aspect-square items-center justify-center rounded-full bg-[#141414]',
+        isHome ? 'w-[min(76vw,20rem)] md:w-[min(26vw,54svh,27rem)]' : 'w-48 md:w-[min(20vw,15rem)]',
+      ]}
+    >
+      {/* Raised a little, because a triangle looks low when centred exactly. */}
+      <Logo class="mb-[9%] h-auto w-[62%]" />
+    </div>
+  </div>
 </footer>
