@@ -19,6 +19,13 @@ I work extensively with **Java, Spring Boot, .NET Core, RabbitMQ, Docker, and Ku
 
 ---
 
+## 📐 Design docs
+
+- [High-level design](docs/HLD.md): purpose, page map, system overview and technology choices
+- [Low-level design](docs/LLD.md): components, content rules, styling, tests and deployment
+
+---
+
 ## 🛠 Tech Stack
 
 ### Frontend
