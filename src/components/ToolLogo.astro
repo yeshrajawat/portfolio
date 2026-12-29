@@ -1,0 +1,21 @@
+---
+import { logoColours, toolIcon } from '@/lib/icons';
+
+interface Props {
+  /** A file name in src/assets/icons/tools, without .svg. */
+  icon: string;
+  /** Sets the size of the square. */
+  class?: string;
+}
+
+const { icon, class: size } = Astro.props;
+const Icon = toolIcon(icon);
+const { colour, square } = logoColours(icon);
+---
+
+<span
+  class:list={['logo grid shrink-0 place-items-center rounded-[27%]', size]}
+  style={`color: ${colour}; background: ${square}`}
+>
+  <Icon aria-hidden="true" class="size-[64%]" />
+</span>

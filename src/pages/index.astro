@@ -1,7 +1,7 @@
 ---
 import Capabilities from '@/components/Capabilities.astro';
 import Hero from '@/components/Hero.astro';
-import PostList from '@/components/PostList.astro';
+import LatestPosts from '@/components/LatestPosts.astro';
 import Products from '@/components/Products.astro';
 import Quotes from '@/components/Quotes.astro';
 import Timeline from '@/components/Timeline.astro';
@@ -30,14 +30,18 @@ const structuredData = {
   <Tools />
   {
     posts.length > 0 && (
-      <section id="blog" class="band page flex flex-col gap-10 bg-surface" aria-labelledby="blog-title">
-        <h2 id="blog-title" class="display text-section">
-          How I built things
-        </h2>
-        <PostList posts={posts.slice(0, 3)} view="short" />
-        <a href="/blog/" class="text-link self-start">
-          All posts
-        </a>
+      <section id="blog" class="band page flex flex-col gap-[clamp(1.25rem,3.5svh,2.25rem)] bg-panel" aria-labelledby="blog-title">
+        <div class="flex flex-wrap items-end justify-between gap-x-8 gap-y-2">
+          <h2 id="blog-title" class="display text-section">
+            How I built things
+          </h2>
+          {posts.length > 1 && (
+            <a href="/blog/" class="text-link">
+              All posts
+            </a>
+          )}
+        </div>
+        <LatestPosts posts={posts.slice(0, 3)} />
       </section>
     )
   }

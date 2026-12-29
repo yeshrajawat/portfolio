@@ -14,6 +14,8 @@ const blog = defineCollection({
       result: z.string().max(240),
     }),
     tags: z.array(z.string()).min(1).max(5),
+    /** Product name from src/data/products.ts. Its icon is shown beside the title. */
+    project: z.string().optional(),
     // Hides a post from the site only. The file is still public on GitHub.
     draft: z.boolean().default(false),
   }),
