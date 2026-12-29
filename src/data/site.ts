@@ -4,7 +4,7 @@ const cvFile = '/cv/yesh-rajawat-cv.pdf';
 
 export const site = {
   name: 'Yesh Rajawat',
-  title: 'Yesh Rajawat, software engineer',
+  title: 'Yesh Rajawat, Software Engineer',
   description:
     'Yesh Rajawat is a software engineer who builds backend systems, web apps and Mac tools with Java, Spring Boot, C# and React.',
   /** One entry per line. Narrow screens may wrap a line again. */

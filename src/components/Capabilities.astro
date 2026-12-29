@@ -4,7 +4,7 @@ import floatnoteIcon from '@/assets/icons/floatnote.png';
 import lidawakeIcon from '@/assets/icons/lidawake.png';
 import { getPublishedPosts } from '@/lib/posts';
 
-const aiPost = (await getPublishedPosts()).find(({ data }) => data.tags.includes('Claude Code'));
+const aiPost = (await getPublishedPosts()).find(({ data }) => data.project === 'LidAwake');
 
 const items = [
   {

@@ -19,5 +19,5 @@ if (!product) throw new Error(`No project called ${project}`);
   alt=""
   width={256}
   height={256}
-  class:list={['size-[1.9em] shrink-0', product.icon.format === 'png' && '-mr-[0.185em]']}
+  class:list={['shrink-0', product.icon.format === 'png' ? '-mr-[0.185em] size-[1.9em]' : 'size-[1.5em]']}
 />

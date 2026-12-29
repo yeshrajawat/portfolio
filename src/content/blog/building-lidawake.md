@@ -5,6 +5,7 @@ summary:
   problem: Closing my Mac's lid paused Claude Code and dropped my VPN. I wanted both to keep running while I was away.
   action: I built a small menu bar app with Claude Code. I decided what it should do and tried it on my own Mac, and Claude wrote the Swift.
   result: Five releases in about a day. The timer in the first three never switched off, and I only found out by using the app.
+cover: ../../assets/lidawake.png
 project: LidAwake
 tags: [Claude Code, Swift, macOS, GitHub]
 ---

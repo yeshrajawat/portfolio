@@ -270,6 +270,33 @@
     }
   }
 
+  /* A post's tile on the blog page. */
+  .post-tile:focus-within {
+    outline: 3px solid var(--color-line);
+    outline-offset: 3px;
+  }
+
+  .post-tile a:focus-visible {
+    outline: none;
+  }
+
+  .post-tile-cover {
+    transition: scale 0.3s;
+    transform-origin: top left;
+  }
+
+  @media (hover: hover) {
+    .post-tile:hover .post-tile-more {
+      text-decoration-thickness: 3px;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .post-tile:hover .post-tile-cover {
+        scale: 1.03;
+      }
+    }
+  }
+
   /* The detailed part of a blog post. Headings run the full width, with the text
      in two columns below them on wide screens. Blocks only have a bottom margin,
      so both columns start at the same height. */

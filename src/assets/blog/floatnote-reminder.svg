@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 470" width="560" height="470" font-family="system-ui, sans-serif" font-size="20" text-anchor="middle">
+  <rect width="560" height="470" rx="14" fill="#141414" />
+  <text x="145" y="42" font-size="24" font-weight="700" fill="#ffffff">Empty or paused</text>
+  <rect x="20" y="66" width="250" height="88" rx="10" fill="#26292c" />
+  <text x="145" y="104" font-weight="700" fill="#ffffff">An hour passes</text><text x="145" y="132" fill="#ffffff">since you closed it</text>
+  <path d="M145 164v26m-8-8 8 8 8-8" fill="none" stroke="#ff4b1f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="20" y="200" width="250" height="88" rx="10" fill="#26292c" />
+  <text x="145" y="238" font-weight="700" fill="#ffffff">Check the list</text><text x="145" y="266" fill="#ffffff">nothing to show</text>
+  <path d="M145 298v26m-8-8 8 8 8-8" fill="none" stroke="#ff4b1f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="20" y="334" width="250" height="88" rx="10" fill="none" stroke="#8b9096" stroke-width="2" stroke-dasharray="7 6" />
+  <text x="145" y="372" font-weight="700" fill="#ffffff">Stays closed</text><text x="145" y="400" fill="#ffffff">no interruption</text>
+  <text x="415" y="42" font-size="24" font-weight="700" fill="#ffffff">Notes waiting</text>
+  <rect x="290" y="66" width="250" height="88" rx="10" fill="#26292c" />
+  <text x="415" y="104" font-weight="700" fill="#ffffff">An hour passes</text><text x="415" y="132" fill="#ffffff">since you closed it</text>
+  <path d="M415 164v26m-8-8 8 8 8-8" fill="none" stroke="#ff4b1f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="290" y="200" width="250" height="88" rx="10" fill="#26292c" />
+  <text x="415" y="238" font-weight="700" fill="#ffffff">Check the list</text><text x="415" y="266" fill="#ffffff">notes are there</text>
+  <path d="M415 298v26m-8-8 8 8 8-8" fill="none" stroke="#ff4b1f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="290" y="334" width="250" height="88" rx="10" fill="#c92c06" />
+  <text x="415" y="372" font-weight="700" fill="#ffffff">List opens</text><text x="415" y="400" fill="#ffffff">typing stays put</text>
+</svg>

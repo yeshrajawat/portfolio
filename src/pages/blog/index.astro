@@ -10,8 +10,13 @@ const posts = await getPublishedPosts();
   title="Blog | Yesh Rajawat"
   description="How Yesh Rajawat built things: a short summary of each project, and the detail behind it."
 >
-  <section class="band flex flex-col gap-10 pt-6!">
-    <h1 class="display text-section">How I built things</h1>
+  <section class="band flex flex-col gap-[clamp(1.5rem,4svh,2.5rem)] pt-6!">
+    <div class="flex flex-col gap-4">
+      <h1 class="display text-section">How I built things</h1>
+      <p class="text-[clamp(1.125rem,1.45vw,1.5rem)] leading-[1.4] text-pretty">
+        Why I built each one, what went wrong, and what I'd do differently.
+      </p>
+    </div>
     {posts.length > 0 ? <PostList posts={posts} /> : <p>The first posts are on their way.</p>}
   </section>
 </Base>
