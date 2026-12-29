@@ -1,17 +1,44 @@
 ---
 import { quotes } from '@/data/quotes';
+
+const items = quotes.map(({ text, highlight, ...person }, index) => {
+  const [before, after] = text.split(highlight);
+  if (after === undefined) throw new Error(`The highlight for ${person.name} is not in the quote`);
+  return { ...person, before, highlight, after, lead: index === 0 };
+});
 ---
 
-<section class="band page flex flex-col justify-center gap-[clamp(2.5rem,8svh,5.5rem)]" aria-labelledby="quotes-title">
+<section class="band page flex flex-col gap-[clamp(1.25rem,3.5svh,2.25rem)]" aria-labelledby="quotes-title">
   <h2 id="quotes-title" class="display text-section">What colleagues say</h2>
-  <div class="grid gap-x-10 gap-y-10 lg:grid-cols-3">
+  <div class="grid grow gap-3 lg:grid-cols-[1.35fr_1fr] lg:grid-rows-2 lg:gap-4">
     {
-      quotes.map(({ text, name, role }) => (
-        <figure class="flex flex-col justify-between gap-6 border-t-3 border-ink pt-6">
-          <blockquote class="text-[clamp(1.5rem,2.5vw,2.375rem)] leading-[1.2] font-bold tracking-[-0.02em] text-pretty">“{text}”</blockquote>
-          <figcaption class="text-base text-muted">
-            <span class="block font-bold text-ink">{name}</span>
-            {role}
+      items.map(({ before, highlight, after, name, role, lead }) => (
+        <figure
+          class:list={[
+            'flex flex-col justify-between gap-5 rounded-[1.25rem] p-[clamp(1.25rem,min(2.2vw,3svh),2.75rem)]',
+            lead ? 'bg-ink text-ground lg:row-span-2' : 'bg-surface',
+          ]}
+        >
+          <blockquote
+            class:list={[
+              'text-pretty',
+              lead
+                ? 'text-[clamp(1.375rem,min(2.8vw,4.9svh),3.375rem)] leading-[1.26] font-bold tracking-[-0.02em]'
+                : 'text-[clamp(1.125rem,min(1.6vw,2.6svh),1.75rem)] leading-[1.35]',
+            ]}
+          >
+            “{before}<mark
+              class:list={[
+                'box-decoration-clone',
+                lead
+                  ? 'rounded-md bg-accent-field px-[0.18em] py-[0.04em] text-white'
+                  : 'bg-transparent font-bold text-accent-text',
+              ]}
+            >{highlight}</mark>{after}”
+          </blockquote>
+          <figcaption class="leading-snug">
+            <span class:list={['block font-bold', lead && 'text-[1.25em]']}>{name}</span>
+            <span class:list={['text-base', !lead && 'text-muted']}>{role}</span>
           </figcaption>
         </figure>
       ))

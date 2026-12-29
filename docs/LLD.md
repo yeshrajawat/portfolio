@@ -81,7 +81,7 @@ flowchart TD
 | `Timeline` | `experience` | See section 6 |
 | `PostList` | `posts`, `limit?` | Homepage shows 3, the blog list shows all |
 | `PostSummary` | `summary` | Problem, what I did, result |
-| `Quotes` | `quotes` | Shown together, not in a carousel |
+| `Quotes` | `quotes` | Full quotes shown together, not in a carousel. The first is largest, and each has a highlighted phrase |
 | `Contact` | `site` | Email, LinkedIn, GitHub and photo |
 | `CopyEmail` | `email` | Copies the address |
 
@@ -124,7 +124,8 @@ interface TimelineEntry {
 }
 
 interface Quote {
-  text: string;
+  text: string;          // the full quote
+  highlight: string;     // must appear in the text exactly
   name: string;
   role: string;
 }
