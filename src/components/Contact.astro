@@ -1,6 +1,8 @@
 ---
 import { Image } from 'astro:assets';
 import CopyEmail from './CopyEmail.astro';
+import GitHubIcon from '@/assets/icons/github.svg';
+import LinkedInIcon from '@/assets/icons/linkedin.svg';
 import photo from '@/assets/yesh.png';
 import { site } from '@/data/site';
 
@@ -10,7 +12,7 @@ const isHome = Astro.url.pathname === '/';
 <footer
   id="contact"
   class:list={[
-    'band flex flex-wrap items-end justify-between gap-10 bg-accent-field text-white',
+    'band flex flex-wrap content-center items-center justify-between gap-10 bg-accent-field text-white',
     isHome && 'page',
   ]}
 >
@@ -27,8 +29,8 @@ const isHome = Astro.url.pathname === '/';
           </>
         )
       }
-      <a href={site.linkedin} class="text-link">LinkedIn</a>
-      <a href={site.github} class="text-link">GitHub</a>
+      <a href={site.linkedin} target="_blank" rel="noopener" class="text-link gap-2.5"><LinkedInIcon width={24} height={24} aria-hidden="true" />LinkedIn</a>
+      <a href={site.github} target="_blank" rel="noopener" class="text-link gap-2.5"><GitHubIcon width={24} height={24} aria-hidden="true" />GitHub</a>
     </div>
   </div>
   <Image

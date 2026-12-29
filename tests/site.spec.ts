@@ -67,6 +67,17 @@ for (const path of pages) {
       });
     }
 
+    test('opens only links to other sites in a new tab', async ({ page, baseURL }) => {
+      await page.goto(path);
+      const links = await page.$$eval('a[href]', (all) =>
+        all.map((link) => ({ href: (link as HTMLAnchorElement).href, target: (link as HTMLAnchorElement).target })),
+      );
+      for (const { href, target } of links) {
+        const external = href.startsWith('http') && new URL(href).origin !== baseURL;
+        expect(target, href).toBe(external ? '_blank' : '');
+      }
+    });
+
     test('has working internal links', async ({ page, request, baseURL }) => {
       await page.goto(path);
       const hrefs = await page.$$eval('a[href]', (links) =>

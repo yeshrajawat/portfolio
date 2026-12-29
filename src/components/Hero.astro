@@ -2,7 +2,7 @@
 import { site } from '@/data/site';
 ---
 
-<section class="band flex min-h-[calc(100svh-7.75rem)] flex-col justify-between gap-8 pt-6! sm:min-h-[calc(100svh-4.75rem)]">
+<section class="band flex min-h-[calc(100svh-7.75rem)] flex-col justify-center gap-[clamp(2rem,6svh,4rem)] sm:min-h-[calc(100svh-4.75rem)]">
   <h1 class="display text-hero leading-[0.93]! tracking-[-0.045em]!">{site.headline}</h1>
   <div class="flex flex-wrap items-center justify-between gap-6">
     <p class="max-w-[36rem] flex-[1_1_20rem] text-[clamp(1.3125rem,1.8vw,1.75rem)] leading-[1.4]">{site.intro}</p>
@@ -15,7 +15,7 @@ import { site } from '@/data/site';
           </a>
         )
       }
-      <a href="#products" class="button bg-surface text-ink">Try my tools</a>
+      <a href="#projects" class="button bg-surface text-ink">Try my tools</a>
     </div>
   </div>
 </section>

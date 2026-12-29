@@ -1,9 +1,13 @@
 import type { ImageMetadata } from 'astro';
 import floatnote from '@/assets/floatnote.png';
+import floatnoteIcon from '@/assets/icons/floatnote.png';
+import jsonportIcon from '@/assets/icons/jsonport.svg';
+import lidawakeIcon from '@/assets/icons/lidawake.png';
 import lidawake from '@/assets/lidawake.png';
 
 export interface Product {
   name: string;
+  icon: ImageMetadata;
   description: string;
   /** Left out for the featured product, which has a recorded tour. */
   image?: ImageMetadata;
@@ -17,6 +21,7 @@ export interface Product {
 export const products: Product[] = [
   {
     name: 'JSONPort',
+    icon: jsonportIcon,
     description:
       'Explore, compare and convert JSON and XML. It runs entirely in your browser, so nothing you paste is uploaded.',
     primary: { label: 'Open JSONPort', href: 'https://jsonport.in' },
@@ -25,6 +30,7 @@ export const products: Product[] = [
   },
   {
     name: 'LidAwake',
+    icon: lidawakeIcon,
     description: 'Keeps your Mac running with the lid closed, with an optional timer.',
     image: lidawake,
     imageAlt: 'LidAwake menu with its switch on and a timer counting down',
@@ -37,6 +43,7 @@ export const products: Product[] = [
   },
   {
     name: 'FloatNote',
+    icon: floatnoteIcon,
     description:
       'A floating button that opens into a short list of notes and reminds you every hour.',
     image: floatnote,
