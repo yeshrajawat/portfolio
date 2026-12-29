@@ -1,0 +1,49 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Base from './Base.astro';
+import PostSummary from '@/components/PostSummary.astro';
+import { site } from '@/data/site';
+import { formatDate } from '@/lib/posts';
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+}
+
+const { title, published, updated, summary, tags } = Astro.props.post.data;
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: title,
+  description: summary.problem,
+  datePublished: published.toISOString(),
+  dateModified: (updated ?? published).toISOString(),
+  author: { '@type': 'Person', name: site.name, url: Astro.site?.href },
+  url: new URL(Astro.url.pathname, Astro.site).href,
+};
+---
+
+<Base
+  title={`${title} | ${site.name}`}
+  description={summary.problem}
+  type="article"
+  structuredData={structuredData}
+>
+  <article>
+    <header class="band flex flex-col gap-8 pt-6!">
+      <a href="/blog/" class="text-link self-start text-accent-text">All posts</a>
+      <h1 class="display max-w-[18ch] text-post leading-none!">{title}</h1>
+      <p class="text-muted">
+        <time datetime={published.toISOString()}>{formatDate(published)}</time>
+        {updated && <>, updated {formatDate(updated)}</>}
+        <span class="block">{tags.join(', ')}</span>
+      </p>
+      <section aria-labelledby="summary-title" class="border-t-3 border-ink pt-5">
+        <h2 id="summary-title" class="mb-4 text-2xl font-bold">Summary</h2>
+        <PostSummary summary={summary} />
+      </section>
+    </header>
+    <div class="band bg-surface">
+      <div class="prose"><slot /></div>
+    </div>
+  </article>
+</Base>

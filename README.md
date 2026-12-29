@@ -1,90 +1,40 @@
-# 🚀 Portfolio Website
+# yeshrajawat.com
 
-This repository contains the source code for my personal **portfolio website**, built to showcase my professional experience, technical skills, and projects.
+The source of [yeshrajawat.com](https://yeshrajawat.com): what I build, where I've worked, and a blog about how I built things.
 
-The website serves as a central place to learn more about me, explore my work, and get in touch.
+It's a static site made with [Astro](https://astro.build) and [Tailwind CSS](https://tailwindcss.com).
 
----
+## Design docs
 
-## 🧑‍💻 About Me
+- [High-level design](docs/HLD.md): purpose, page map, system overview and technology choices
+- [Low-level design](docs/LLD.md): components, content rules, styling, tests and deployment
 
-I am a **Software Engineer** with experience in backend development, microservices, and cloud-native applications.  
-I work extensively with **Java, Spring Boot, .NET Core, RabbitMQ, Docker, and Kubernetes**, and I enjoy building scalable, reliable systems.
+## Run it locally
 
----
+You need Node.js 22.23.4 or later.
 
-## 🌐 Live Demo
-
-👉 **Live Website:** `<your-portfolio-url-here>`
-
----
-
-## 🛠 Tech Stack
-
-### Frontend
-- React JS
-- JavaScript
-- Tailwind CSS
-
-### DevOps & Tools
-- EmailJS
-- Git & GitHub
-
----
-
-## 📁 Project Structure
-
-```
-
-├───public
-│   │   hero-bg.jpg
-│   │   profile-photo.jpg
-│   │   vite.svg
-│   │
-│   └───project
-│           project1.png
-│           project2.png
-│           project3.png
-│           project4.png
-│
-└───src
-    │   App.jsx
-    │   index.css
-    │   main.jsx
-    │
-    ├───assets
-    │       react.svg
-    │
-    ├───components
-    │       AnimatedBorderButton.jsx
-    │       Button.jsx
-    │
-    ├───layout
-    │       Navbar.jsx
-    │
-    └───sections
-            About.jsx
-            Contact.jsx
-            Experience.jsx
-            Hero.jsx
-            Projects.jsx
-            Testimonials.jsx
-```
-
-🚀 Getting Started
-Prerequisites
-
-Node.js (v16+ recommended)
-
-npm or yarn
-
-Installation
-git clone https://github.com/your-username/portfolio.git
-cd portfolio
+```sh
 npm install
-
-Run Locally
+cp .env.example .env   # then add the contact email
 npm run dev
+```
 
+The site opens at http://localhost:4321.
 
-The site will be available at http://localhost:3000
+| Command | What it does |
+|---|---|
+| `npm run dev` | Runs the site and reloads as you edit |
+| `npm run build` | Builds the finished site into `dist/` |
+| `npm run verify` | Checks types, builds and runs every test |
+
+The tests use your installed copy of Google Chrome.
+
+## Change the content
+
+| To change | Edit |
+|---|---|
+| Name, headline, links | `src/data/site.ts` |
+| Products | `src/data/products.ts` |
+| Jobs and education | `src/data/experience.ts` |
+| Quotes | `src/data/quotes.ts` |
+| Blog posts | Add a Markdown file to `src/content/blog/` |

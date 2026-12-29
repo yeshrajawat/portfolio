@@ -1,0 +1,33 @@
+---
+interface Props {
+  email: string;
+}
+
+const { email } = Astro.props;
+---
+
+<button
+  type="button"
+  id="copy-email"
+  data-email={email}
+  class="button min-h-12! cursor-pointer bg-white text-[#141414] [&[hidden]]:hidden"
+  hidden>Copy email</button
+>
+<span id="copy-status" role="status" class="font-medium empty:absolute"></span>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>('#copy-email');
+  const status = document.querySelector<HTMLElement>('#copy-status');
+
+  if (button && status && navigator.clipboard) {
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(button.dataset.email ?? '');
+        status.textContent = 'Copied';
+      } catch {
+        status.textContent = 'Couldn’t copy. Select the address instead.';
+      }
+    });
+  }
+</script>

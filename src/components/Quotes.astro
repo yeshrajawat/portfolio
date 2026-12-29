@@ -1,0 +1,20 @@
+---
+import { quotes } from '@/data/quotes';
+---
+
+<section class="band flex flex-col gap-8" aria-labelledby="quotes-title">
+  <h2 id="quotes-title" class="display text-[2rem] leading-[1.1]!">What colleagues say</h2>
+  <div class="grid grid-cols-[repeat(auto-fit,minmax(min(17.5rem,100%),1fr))] gap-8">
+    {
+      quotes.map(({ text, name, role }) => (
+        <figure class="flex flex-col gap-3.5">
+          <blockquote class="text-[1.375rem] leading-[1.35] font-semibold">“{text}”</blockquote>
+          <figcaption class="text-base text-muted">
+            <span class="block font-bold text-ink">{name}</span>
+            {role}
+          </figcaption>
+        </figure>
+      ))
+    }
+  </div>
+</section>

@@ -1,0 +1,46 @@
+---
+import { experience } from '@/data/experience';
+---
+
+<section
+  id="experience"
+  class="band flex flex-col gap-[clamp(2.5rem,5vw,4rem)] overflow-clip bg-night text-white"
+  aria-labelledby="experience-title"
+>
+  <h2 id="experience-title" class="display text-section">Experience</h2>
+  <div class="timeline">
+    <div class="timeline-track" aria-hidden="true"></div>
+    <div class="timeline-line" aria-hidden="true"></div>
+    <ol class="flex flex-col gap-[clamp(3.5rem,7vw,6rem)]">
+      {
+        experience.map((entry) => (
+          <li class="relative flex flex-wrap items-start gap-x-12 gap-y-5">
+            <span class="timeline-dot" data-current={entry.current || undefined} aria-hidden="true" />
+            <p
+              class:list={[
+                'display flex-[1_1_18.75rem] text-marker leading-[0.8]! tracking-[-0.06em]!',
+                entry.current && 'text-line',
+              ]}
+            >
+              {entry.marker}
+            </p>
+            <div class="flex flex-[1_1_25rem] flex-col gap-5.5">
+              <div>
+                <h3 class="display text-[clamp(1.625rem,3vw,2.375rem)] leading-[1.05]! tracking-[-0.02em]!">
+                  {entry.current ? `${entry.title}, ${entry.place}` : entry.title}
+                </h3>
+                <p class="mt-2 text-night-muted">{entry.current ? entry.period : `${entry.place}, ${entry.period}`}</p>
+              </div>
+              {entry.results.map(({ headline, detail }) => (
+                <div>
+                  <p class="text-[clamp(1.25rem,2vw,1.5625rem)] leading-[1.2] font-bold text-pretty">{headline}</p>
+                  <p class="mt-1 text-night-muted">{detail}</p>
+                </div>
+              ))}
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>

@@ -1,0 +1,221 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/archivo/wdth.css';
+
+@theme {
+  --font-sans: 'Archivo Variable', system-ui, sans-serif;
+
+  --color-ground: #e6e8ea;
+  --color-surface: #ffffff;
+  --color-panel: #d3d7da;
+  --color-ink: #141414;
+  --color-muted: #4a4e52;
+  --color-accent-text: #bd2905;
+  --color-accent-field: #c92c06;
+  --color-night: #141414;
+  --color-night-muted: #c9ccd0;
+  --color-line: #ff4b1f;
+
+  --text-hero: clamp(2.625rem, 8.4vw, 7.25rem);
+  --text-section: clamp(2.5rem, 7vw, 5.75rem);
+  --text-marker: clamp(4.75rem, 14vw, 11.5rem);
+  --text-product: clamp(2.125rem, 4.4vw, 3.5rem);
+  --text-post: clamp(2.25rem, 5vw, 4rem);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-ground: #16181a;
+    --color-surface: #202326;
+    --color-panel: #2b2f33;
+    --color-ink: #f2f3f4;
+    --color-muted: #b4b9be;
+    --color-accent-text: #ff6a42;
+    --color-night: #0c0d0e;
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: light dark;
+    scroll-padding-top: 1.5rem;
+  }
+
+  body {
+    @apply bg-ground text-ink font-sans text-lg leading-normal;
+    overflow-x: clip;
+  }
+
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+}
+
+@layer components {
+  .display {
+    font-stretch: 112%;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 0.95;
+    text-wrap: balance;
+  }
+
+  .band {
+    padding-inline: clamp(1rem, 3.5vw, 3rem);
+    padding-block: clamp(3rem, 7vw, 6rem);
+  }
+
+  .button {
+    @apply inline-flex min-h-13 items-center rounded-full px-6.5 font-bold no-underline;
+  }
+
+  .button:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .text-link {
+    @apply inline-flex min-h-11 items-center font-bold underline underline-offset-4;
+  }
+
+  .text-link:hover {
+    text-decoration-thickness: 3px;
+  }
+
+  /* Timeline. The line is complete by default and only grows with the scroll
+     where the browser supports it and the visitor hasn't asked for less motion. */
+  .timeline {
+    --rail: clamp(2.75rem, 6vw, 5.25rem);
+    --tail: clamp(3rem, 7vw, 6rem);
+    position: relative;
+    padding-left: var(--rail);
+  }
+
+  .timeline-track,
+  .timeline-line {
+    position: absolute;
+    left: 10px;
+    top: 0;
+    bottom: calc(var(--tail) * -1);
+    width: 8px;
+  }
+
+  .timeline-track {
+    background: #3a3a3a;
+  }
+
+  .timeline-line {
+    background: var(--color-line);
+    transform-origin: top;
+  }
+
+  .timeline-dot {
+    position: absolute;
+    left: calc(var(--rail) * -1);
+    top: clamp(1rem, 4vw, 3.25rem);
+    width: 28px;
+    height: 28px;
+    border: 7px solid var(--color-line);
+    border-radius: 50%;
+    background: var(--color-night);
+  }
+
+  .timeline-dot[data-current] {
+    background: #ffffff;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .timeline-line {
+        animation: draw linear both;
+      }
+
+      /* Kept in its own rule: the CSS minifier would fold the timeline into the
+         shorthand above, which browsers reject. */
+      .timeline > .timeline-line {
+        animation-timeline: view();
+        animation-range: entry 40% exit 10%;
+      }
+    }
+  }
+
+  /* The detailed part of a blog post. */
+  .prose {
+    max-width: 68ch;
+  }
+
+  .prose > * + * {
+    margin-top: 1.25rem;
+  }
+
+  .prose > :first-child {
+    margin-top: 0;
+  }
+
+  .prose h2 {
+    margin-top: 3rem;
+    font-size: 1.875rem;
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+
+  .prose h3 {
+    margin-top: 2rem;
+    font-size: 1.375rem;
+    font-weight: 700;
+  }
+
+  .prose a {
+    color: var(--color-accent-text);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .prose ul {
+    list-style: disc;
+    padding-left: 1.5rem;
+  }
+
+  .prose ol {
+    list-style: decimal;
+    padding-left: 1.5rem;
+  }
+
+  .prose code {
+    font-size: 0.9em;
+    overflow-wrap: anywhere;
+  }
+
+  .prose pre {
+    overflow-x: auto;
+    padding: 1.25rem;
+    border-radius: 0.75rem;
+    line-height: 1.6;
+  }
+
+  .prose pre code {
+    overflow-wrap: normal;
+  }
+
+  .prose img {
+    height: auto;
+    max-width: 100%;
+    border-radius: 0.75rem;
+  }
+}
+
+@keyframes draw {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
