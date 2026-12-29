@@ -90,7 +90,8 @@
 
   .tour-screen {
     position: relative;
-    width: min(100%, max(18rem, 100svh - 25rem));
+    width: 100%;
+    max-width: 40rem;
     aspect-ratio: 1;
     overflow: hidden;
     border-radius: 0.875rem;
@@ -112,9 +113,19 @@
     cursor: pointer;
   }
 
-  .tour-tab:enabled:hover {
-    text-decoration: underline;
-    text-underline-offset: 4px;
+  /* Only with a mouse: on touch screens the underline would stay after a tap. */
+  @media (hover: hover) {
+    .tour-tab:enabled:hover {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+  }
+
+  /* On small screens the tabs wrap, so each has its own box. */
+  @media (width < 64rem) {
+    .tour-tab {
+      background: rgb(0 0 0 / 0.18);
+    }
   }
 
   .tour-tab[aria-current] {
