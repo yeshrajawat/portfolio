@@ -7,7 +7,8 @@ export const site = {
   title: 'Yesh Rajawat, software engineer',
   description:
     'Yesh Rajawat is a software engineer who builds backend systems, web apps and Mac tools with Java, Spring Boot, C# and React.',
-  headline: 'I build backend systems, web apps and Mac tools.',
+  /** One entry per line. Narrow screens may wrap a line again. */
+  headline: ['I build', 'backend systems, web apps', 'and Mac tools.'],
   intro:
     'Software engineer working in Java, Spring Boot, C# and React. I use AI agents to build and ship faster.',
   /** Set CONTACT_EMAIL in .env, or as a GitHub Actions variable. */

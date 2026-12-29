@@ -16,7 +16,11 @@
   --color-night-card: #26292c;
   --color-line: #ff4b1f;
 
-  --text-hero: clamp(2.625rem, min(9.2vw, 19svh), 10rem);
+  --text-hero: clamp(2.375rem, 5.1vw, 7rem);
+  /* Beside the hero buttons: 20.6rem is their width and a small gap, and 14.55 is the
+     width of the headline's longest line in ems. Update them if either changes. */
+  --text-hero-wide: min((100vw - 2 * clamp(1rem, 3.5vw, 3rem) - 20.6rem) / 14.55, 13svh, 7rem);
+  --text-contact: clamp(2.625rem, min(9.2vw, 19svh), 10rem);
   --text-section: clamp(2.5rem, min(7vw, 13svh), 6.5rem);
   --text-marker: clamp(3.5rem, min(5vw, 8svh), 5.5rem);
   --text-product: clamp(2.125rem, 4.4vw, 3.5rem);
@@ -232,39 +236,57 @@
     view-timeline: --tools;
   }
 
-  .tool svg {
+  .tool .logo {
     transition: translate 0.2s;
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    .tool:hover svg {
+    .tool:hover .logo {
       translate: 0 -0.375rem;
     }
 
     @supports (animation-timeline: view()) {
-      .tool svg {
+      .tool .logo {
         animation: grow linear both;
       }
 
       /* Kept in its own rule, for the same reason as the timeline line. */
-      .tools .tool > svg {
+      .tools .tool > .logo {
         animation-timeline: --tools;
         animation-range: entry calc(35% + var(--i) * 6%) entry calc(60% + var(--i) * 6%);
       }
     }
   }
 
-  /* The detailed part of a blog post. */
+  /* The detailed part of a blog post. Headings run the full width, with the text
+     in two columns below them on wide screens. Blocks only have a bottom margin,
+     so both columns start at the same height. */
   .prose {
-    max-width: 68ch;
+    font-size: clamp(1.1875rem, 1.45vw, 1.625rem);
+    line-height: 1.6;
   }
 
-  .prose > * + * {
-    margin-top: 1.25rem;
+  @media (min-width: 64rem) {
+    .prose {
+      columns: 2;
+      column-gap: clamp(2.5rem, 4vw, 5rem);
+    }
+
+    .prose :is(h2, h3) {
+      column-span: all;
+    }
+
+    .prose :is(p, pre, li) {
+      break-inside: avoid;
+    }
   }
 
-  .prose > :first-child {
-    margin-top: 0;
+  .prose > * {
+    margin-bottom: 1.25rem;
+  }
+
+  .prose > :last-child {
+    margin-bottom: 0;
   }
 
   .prose :is(h2, h3) {
@@ -272,17 +294,33 @@
   }
 
   .prose h2 {
-    margin-top: 3rem;
-    font-size: 1.875rem;
+    margin-bottom: 1.75rem;
+    font-size: clamp(2.25rem, 5vw, 5.5rem);
+    font-weight: 800;
+    font-stretch: 112%;
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+
+  .prose * + h2 {
+    margin-top: 2.75rem;
+    padding-top: 2.75rem;
+    border-top: 3px solid var(--color-ink);
+  }
+
+  .prose h3 {
+    font-size: clamp(1.5rem, 2.2vw, 2.5rem);
     font-weight: 800;
     line-height: 1.15;
     letter-spacing: -0.02em;
   }
 
-  .prose h3 {
+  .prose * + h3 {
     margin-top: 2rem;
-    font-size: 1.375rem;
-    font-weight: 700;
+  }
+
+  .prose h2 + h3 {
+    margin-top: 0;
   }
 
   .prose a {
@@ -318,9 +356,16 @@
   }
 
   .prose img {
+    width: 100%;
     height: auto;
-    max-width: 100%;
     border-radius: 0.75rem;
+  }
+
+  /* Diagrams keep a readable size, centred on their own background colour. */
+  .prose img[src*='.svg'] {
+    max-height: 30rem;
+    background: #141414;
+    object-fit: contain;
   }
 }
 

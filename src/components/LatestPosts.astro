@@ -1,0 +1,68 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import ProjectIcon from './ProjectIcon.astro';
+import Tags from './Tags.astro';
+
+interface Props {
+  /** Newest first. The first one is shown largest. */
+  posts: CollectionEntry<'blog'>[];
+}
+
+const { posts } = Astro.props;
+---
+
+<ul class:list={['grid grow gap-3 lg:gap-4', posts.length > 1 && 'lg:auto-rows-fr lg:grid-cols-[1.5fr_1fr]']}>
+  {
+    posts.map(({ id, data }, index) => {
+      const lead = index === 0;
+      const parts = [
+        ['Problem', data.summary.problem],
+        ['What I did', data.summary.action],
+        ['Result', data.summary.result],
+      ];
+      return (
+        <li
+          class:list={[
+            'flex flex-col justify-between gap-8 rounded-[1.25rem] p-[clamp(1.25rem,min(2.4vw,3.4svh),2.75rem)]',
+            lead ? 'bg-accent-field text-white' : 'bg-surface',
+            lead && posts.length > 2 && 'lg:row-span-2',
+          ]}
+        >
+          <div
+            class:list={[
+              'display flex items-center justify-between gap-[0.3em]',
+              lead
+                ? 'text-[clamp(2.25rem,min(5.6vw,10svh),6rem)]'
+                : 'text-[clamp(1.5rem,min(2.4vw,4.2svh),2.5rem)] leading-[1.05]!',
+            ]}
+          >
+            <h3 class="max-w-[16ch]">{data.title}</h3>
+            {data.project && <ProjectIcon project={data.project} />}
+          </div>
+          {lead && <Tags tags={data.tags} />}
+          <div class="flex flex-col items-start gap-6">
+            {lead && posts.length === 1 ? (
+              <dl class="grid w-full gap-x-8 gap-y-4 border-t-3 border-white pt-5 lg:grid-cols-3">
+                {parts.map(([term, text]) => (
+                  <div>
+                    <dt class="font-bold">{term}</dt>
+                    <dd class="text-pretty">{text}</dd>
+                  </div>
+                ))}
+              </dl>
+            ) : (
+              <p class="text-pretty">{lead ? data.summary.result : data.summary.problem}</p>
+            )}
+            <a
+              href={`/blog/${id}/`}
+              class:list={[lead ? 'button bg-white text-[#141414]' : 'text-link']}
+              aria-label={`Read the post: ${data.title}`}
+            >
+              Read the post
+            </a>
+          </div>
+        </li>
+      );
+    })
+  }
+</ul>

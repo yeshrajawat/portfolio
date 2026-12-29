@@ -12,6 +12,6 @@ const posts = await getPublishedPosts();
 >
   <section class="band flex flex-col gap-10 pt-6!">
     <h1 class="display text-section">How I built things</h1>
-    {posts.length > 0 ? <PostList posts={posts} view="full" /> : <p>The first posts are on their way.</p>}
+    {posts.length > 0 ? <PostList posts={posts} /> : <p>The first posts are on their way.</p>}
   </section>
 </Base>

@@ -2,20 +2,20 @@
 import { site } from '@/data/site';
 ---
 
-<section class="band flex min-h-[calc(100svh-7.75rem)] flex-col justify-center gap-[clamp(2rem,6svh,4rem)] sm:min-h-[calc(100svh-4.75rem)]">
-  <h1 class="display text-hero leading-[0.93]! tracking-[-0.045em]!">{site.headline}</h1>
-  <div class="flex flex-wrap items-center justify-between gap-6">
-    <p class="max-w-[36rem] flex-[1_1_20rem] text-[clamp(1.3125rem,1.8vw,1.75rem)] leading-[1.4]">{site.intro}</p>
-    <div class="flex flex-wrap gap-3">
-      <a href="#contact" class="button bg-accent-field text-white">Contact me</a>
-      {
-        site.cv && (
-          <a href={site.cv} class="button bg-ink text-ground" download>
-            Download CV
-          </a>
-        )
-      }
-      <a href="#projects" class="button bg-surface text-ink">Try my tools</a>
-    </div>
+<section class="band grid min-h-[calc(100svh-7.75rem)] content-center items-center gap-x-8 gap-y-6 sm:min-h-[calc(100svh-4.75rem)] lg:grid-cols-[1fr_auto]">
+  <h1 class="display lg:col-span-full mb-[clamp(0.5rem,3svh,2rem)] text-hero lg:text-hero-wide leading-[0.95]! tracking-[-0.045em]!">
+    {site.headline.map((line) => <span class="block">{line} </span>)}
+  </h1>
+  <p class="max-w-[36rem] text-[clamp(1.3125rem,1.8vw,1.75rem)] leading-[1.4] lg:col-start-1">{site.intro}</p>
+  <div class="flex flex-wrap gap-3">
+    <a href="#contact" class="button bg-accent-field text-white">Contact me</a>
+    {
+      site.cv && (
+        <a href={site.cv} class="button bg-ink text-ground" download>
+          Download CV
+        </a>
+      )
+    }
+    <a href="#projects" class="button bg-surface text-ink">Try my tools</a>
   </div>
 </section>

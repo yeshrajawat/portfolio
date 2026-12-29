@@ -1,0 +1,23 @@
+---
+import { Image } from 'astro:assets';
+import { products } from '@/data/products';
+
+interface Props {
+  /** A product name from src/data/products.ts. */
+  project: string;
+}
+
+const { project } = Astro.props;
+const product = products.find(({ name }) => name === project);
+if (!product) throw new Error(`No project called ${project}`);
+---
+
+{/* About two heading lines tall. Mac app icons (PNG) have a clear border, which the margin
+    cancels so the visible edge lines up with the content below. */}
+<Image
+  src={product.icon}
+  alt=""
+  width={256}
+  height={256}
+  class:list={['size-[1.9em] shrink-0', product.icon.format === 'png' && '-mr-[0.185em]']}
+/>

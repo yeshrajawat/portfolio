@@ -60,7 +60,7 @@ flowchart TD
     Index --> Prod["Products"]
     Prod --> Tour["JsonportTour"]
     Index --> Time["Timeline"]
-    Index --> List["PostList"]
+    Index --> Latest["LatestPosts"]
     Index --> Tools["Tools"]
     Index --> Quotes["Quotes"]
     BlogIndex["Blog list"] --> Base
@@ -80,7 +80,9 @@ flowchart TD
 | `Products` | `products` | The Projects section. JSONPort has its own screen. LidAwake and FloatNote sit side by side on the next. |
 | `JsonportTour` | None | A recording of the real app, with a tab for each tool |
 | `Timeline` | `experience` | See section 6 |
-| `PostList` | `posts`, `limit?` | Homepage shows 3, the blog list shows all |
+| `LatestPosts` | `posts` | The newest three on the homepage, the first one largest |
+| `ToolLogo` | `icon`, `class` | A tool's logo in its own colour on a small square, used by `Tools` and `Tags` |
+| `PostList` | `posts` | Every post, on the blog page |
 | `PostSummary` | `summary` | Problem, what I did, result |
 | `Tools` | `tools` | Icons in groups, all visible at once. They grow in with the scroll |
 | `Quotes` | `quotes` | Full quotes shown together, not in a carousel. The first is largest, and each has a highlighted phrase |
@@ -155,6 +157,8 @@ const blog = defineCollection({
       result: z.string().max(240),
     }),
     tags: z.array(z.string()).min(1).max(5),
+    /** Product name from src/data/products.ts. Its icon is shown beside the title. */
+    project: z.string().optional(),
     draft: z.boolean().default(false),
   }),
 });
@@ -167,6 +171,10 @@ export const collections = { blog };
 - A missing or overlong field fails the build and names the file.
 - `draft: true` hides a post from the built site, but **the file is still public on GitHub**. Unapproved drafts stay out of the repository.
 - One helper, `getPublishedPosts()`, removes drafts and sorts by date. Every page and the feed use it.
+
+On wide screens headings run the full width and the text sits in two columns below them. The page shows no dates; `published` sets the order and is used in the feed and structured data.
+
+Links to other sites in a post open in a new tab automatically (`astro.config.mjs`).
 
 The detailed part of each post uses the same headings: Background, Design (with a diagram), What went wrong, What I'd do differently. Diagrams are SVG or image files with a text description, so no diagram library is sent to visitors.
 
@@ -209,7 +217,7 @@ Archivo Variable, with system fonts as fallback. Headings use weight 800 and wid
 
 | Style | Size |
 |---|---|
-| Homepage headline | `clamp(42px, 8.4vw, 116px)` |
+| Homepage headline | `clamp(38px, 5.1vw, 112px)`. On wide screens, as large as fits before the "Contact me" button |
 | Section heading | `clamp(40px, 7vw, 92px)` |
 | Timeline marker | `clamp(56px, min(5vw, 8svh), 88px)` |
 | Post title | `clamp(36px, 5vw, 64px)` |

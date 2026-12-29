@@ -1,0 +1,21 @@
+---
+import ToolLogo from './ToolLogo.astro';
+import { tagIcon } from '@/lib/icons';
+
+interface Props {
+  tags: string[];
+}
+
+const items = Astro.props.tags.map((name) => ({ name, icon: tagIcon(name) }));
+---
+
+<ul class="flex flex-wrap gap-x-6 gap-y-3" aria-label="Built with">
+  {
+    items.map(({ name, icon }) => (
+      <li class="flex items-center gap-2.5 font-bold">
+        {icon && <ToolLogo icon={icon} class="size-11" />}
+        {name}
+      </li>
+    ))
+  }
+</ul>
