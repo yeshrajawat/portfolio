@@ -4,39 +4,43 @@ import { experience } from '@/data/experience';
 
 <section
   id="experience"
-  class="band flex flex-col gap-[clamp(2.5rem,5vw,4rem)] overflow-clip bg-night text-white"
+  class="band page flex flex-col gap-[clamp(1.5rem,4svh,4rem)] overflow-clip bg-night text-white"
   aria-labelledby="experience-title"
 >
   <h2 id="experience-title" class="display text-section">Experience</h2>
-  <div class="timeline">
+  <div class="timeline flex grow flex-col">
     <div class="timeline-track" aria-hidden="true"></div>
     <div class="timeline-line" aria-hidden="true"></div>
-    <ol class="flex flex-col gap-[clamp(3.5rem,7vw,6rem)]">
+    <ol class="flex grow flex-col justify-between gap-14 lg:gap-5">
       {
         experience.map((entry) => (
-          <li class="relative flex flex-wrap items-start gap-x-12 gap-y-5">
+          <li class="relative grid items-start gap-x-10 gap-y-5 lg:grid-cols-[calc(var(--text-marker)*2.5)_1fr]">
             <span class="timeline-dot" data-current={entry.current || undefined} aria-hidden="true" />
             <p
               class:list={[
-                'display flex-[1_1_18.75rem] text-marker leading-[0.8]! tracking-[-0.06em]!',
+                'display text-marker leading-[0.8]! tracking-[-0.06em]!',
                 entry.current && 'text-line',
               ]}
             >
               {entry.marker}
             </p>
-            <div class="flex flex-[1_1_25rem] flex-col gap-5.5">
+            <div class="flex flex-col gap-5 lg:gap-4">
               <div>
-                <h3 class="display text-[clamp(1.625rem,3vw,2.375rem)] leading-[1.05]! tracking-[-0.02em]!">
+                <h3 class="display text-[clamp(1.625rem,2.3vw,2.375rem)] leading-[1.05]! tracking-[-0.02em]!">
                   {entry.current ? `${entry.title}, ${entry.place}` : entry.title}
                 </h3>
-                <p class="mt-2 text-night-muted">{entry.current ? entry.period : `${entry.place}, ${entry.period}`}</p>
+                <p class="mt-1.5 text-night-muted">{entry.current ? entry.period : `${entry.place}, ${entry.period}`}</p>
               </div>
+              {entry.results.length > 0 && (
+              <div class:list={['grid gap-x-8 gap-y-5', entry.results.length > 1 && 'lg:grid-cols-3']}>
               {entry.results.map(({ headline, detail }) => (
                 <div>
-                  <p class="text-[clamp(1.25rem,2vw,1.5625rem)] leading-[1.2] font-bold text-pretty">{headline}</p>
-                  <p class="mt-1 text-night-muted">{detail}</p>
+                  <p class="text-[clamp(1.25rem,1.6vw,1.5rem)] leading-[1.2] font-bold text-pretty">{headline}</p>
+                  <p class="mt-1 text-night-muted lg:text-base">{detail}</p>
                 </div>
               ))}
+              </div>
+              )}
             </div>
           </li>
         ))

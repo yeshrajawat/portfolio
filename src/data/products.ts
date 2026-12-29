@@ -1,13 +1,13 @@
 import type { ImageMetadata } from 'astro';
 import floatnote from '@/assets/floatnote.png';
-import jsonport from '@/assets/jsonport.png';
 import lidawake from '@/assets/lidawake.png';
 
 export interface Product {
   name: string;
   description: string;
-  image: ImageMetadata;
-  imageAlt: string;
+  /** Left out for the featured product, which has a recorded tour. */
+  image?: ImageMetadata;
+  imageAlt?: string;
   primary: { label: string; href: string };
   source: string;
   /** Exactly one product is featured. */
@@ -18,9 +18,7 @@ export const products: Product[] = [
   {
     name: 'JSONPort',
     description:
-      'Explore, repair, compare and convert JSON. It runs entirely in your browser, so nothing you paste is uploaded.',
-    image: jsonport,
-    imageAlt: 'JSONPort showing a JSON document with search results and statistics',
+      'Explore, compare and convert JSON and XML. It runs entirely in your browser, so nothing you paste is uploaded.',
     primary: { label: 'Open JSONPort', href: 'https://jsonport.in' },
     source: 'https://github.com/yeshrajawat/jsonport',
     featured: true,

@@ -110,6 +110,65 @@ test('grows the timeline line while scrolling', async ({ page }) => {
   await expect.poll(height).toBeGreaterThan(before + 100);
 });
 
+test('makes each homepage section one screen long', async ({ page }) => {
+  await page.goto('/');
+  for (const [width, height] of [[1280, 720], [1440, 900], [1920, 1080]]) {
+    await page.setViewportSize({ width, height });
+    const sections = await page.$$eval('.page', (elements) =>
+      elements.map((el) => [el.textContent!.trim().slice(0, 20), el.getBoundingClientRect().height]),
+    );
+    expect(sections.length).toBeGreaterThanOrEqual(7);
+    const wrong = sections.filter(([, actual]) => Math.abs(Number(actual) - height) > 4);
+    expect(wrong, `at ${width}x${height}`).toEqual([]);
+  }
+});
+
+test.describe('JSONPort tour', () => {
+  test.beforeEach(async ({ page }) => {
+    const plays = await page.evaluate(() =>
+      document.createElement('video').canPlayType('video/mp4; codecs="avc1.640028"'),
+    );
+    test.skip(!plays, 'This browser has no H.264 support');
+  });
+  const time = (page: Page) => page.locator('#jsonport-tour video').evaluate((v: HTMLVideoElement) => v.currentTime);
+
+  test('plays when scrolled to, switches tools and pauses', async ({ page }) => {
+    const problems = await watch(page);
+    await page.goto('/');
+    await page.locator('#jsonport-tour').scrollIntoViewIfNeeded();
+    await expect.poll(() => time(page)).toBeGreaterThan(0.3);
+    const tab = page.getByRole('button', { name: /^XML/ });
+    await tab.click();
+    await expect(tab).toHaveAttribute('aria-current', 'true');
+    await expect.poll(() => time(page)).toBeGreaterThan(12.6);
+    await page.getByRole('button', { name: 'Pause' }).click();
+    const stopped = await time(page);
+    await page.waitForTimeout(400);
+    expect(await time(page)).toBe(stopped);
+    expect(problems).toEqual([]);
+  });
+
+  test('stays still until asked when motion is reduced', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/');
+    await page.locator('#jsonport-tour').scrollIntoViewIfNeeded();
+    await page.waitForTimeout(400);
+    await expect(page.locator('#jsonport-tour video')).toBeHidden();
+    const tab = page.getByRole('button', { name: /^Diff/ });
+    await tab.click();
+    await expect(tab).toHaveAttribute('aria-current', 'true');
+    expect(await page.locator('#jsonport-tour video').evaluate((v: HTMLVideoElement) => v.paused)).toBe(true);
+  });
+});
+
+test('keeps the JSONPort picture if the recording fails to load', async ({ page }) => {
+  await page.route('**/*.mp4', (route) => route.abort());
+  await page.goto('/');
+  await page.locator('#jsonport-tour').scrollIntoViewIfNeeded();
+  await expect(page.locator('.tour-tab').first()).toBeDisabled();
+  await expect(page.locator('#jsonport-tour video')).toBeHidden();
+});
+
 test('copies the email address', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await page.goto('/');

@@ -1,5 +1,6 @@
 ---
 import { Image } from 'astro:assets';
+import JsonportTour from './JsonportTour.astro';
 import { products } from '@/data/products';
 
 const featured = products.find((product) => product.featured)!;
@@ -11,7 +12,7 @@ const panels = ['bg-panel', 'bg-surface'];
   <h2 id="products-title" class="sr-only">Products</h2>
 
   <article
-    class="flex flex-col gap-9 bg-accent-field px-[clamp(1rem,3.5vw,3rem)] pt-[clamp(2.25rem,5vw,4rem)] text-white"
+    class="band page flex flex-col justify-between gap-[clamp(1rem,3svh,2rem)] bg-accent-field text-white"
   >
     <div class="flex flex-wrap items-end justify-between gap-x-10 gap-y-5">
       <h3 class="display text-section">{featured.name}</h3>
@@ -27,13 +28,7 @@ const panels = ['bg-panel', 'bg-surface'];
         </div>
       </div>
     </div>
-    <Image
-      src={featured.image}
-      alt={featured.imageAlt}
-      widths={[480, 800, 1200, 1440]}
-      sizes="94vw"
-      class="w-full rounded-t-[0.875rem]"
-    />
+    <JsonportTour />
   </article>
 
   <div id="mac-apps" class="grid grid-cols-[repeat(auto-fit,minmax(min(26rem,100%),1fr))]">
@@ -41,7 +36,7 @@ const panels = ['bg-panel', 'bg-surface'];
       others.map((product, index) => (
         <article
           class:list={[
-            'flex flex-col justify-between gap-8 px-[clamp(1rem,3.5vw,3rem)] py-[clamp(1.75rem,4vw,3.5rem)]',
+            'band page flex flex-col justify-between gap-8',
             panels[index % panels.length],
           ]}
         >
@@ -58,11 +53,11 @@ const panels = ['bg-panel', 'bg-surface'];
             </div>
           </div>
           <Image
-            src={product.image}
-            alt={product.imageAlt}
-            widths={[330, 535]}
-            sizes="330px"
-            class="w-full max-w-[20.625rem] rounded-xl"
+            src={product.image!}
+            alt={product.imageAlt!}
+            widths={[330, 535, 792]}
+            sizes="(min-width: 64rem) 32rem, 92vw"
+            class="h-auto w-full max-w-[min(32rem,(100svh-20.5rem)*0.9)] rounded-xl"
           />
         </article>
       ))

@@ -3,14 +3,19 @@ import { Image } from 'astro:assets';
 import CopyEmail from './CopyEmail.astro';
 import photo from '@/assets/yesh.png';
 import { site } from '@/data/site';
+
+const isHome = Astro.url.pathname === '/';
 ---
 
 <footer
   id="contact"
-  class="band flex flex-wrap items-end justify-between gap-10 bg-accent-field text-white"
+  class:list={[
+    'band flex flex-wrap items-end justify-between gap-10 bg-accent-field text-white',
+    isHome && 'page',
+  ]}
 >
   <div class="flex min-w-0 flex-[999_1_32rem] flex-col gap-7">
-    <h2 class="display text-section">Hiring for backend or AI work? Get in touch.</h2>
+    <h2 class:list={['display', isHome ? 'text-hero' : 'text-section']}>Hiring for backend or AI work? Get in touch.</h2>
     <div class="flex flex-wrap items-center gap-x-6 gap-y-3">
       {
         site.email && (
@@ -32,6 +37,6 @@ import { site } from '@/data/site';
     width={360}
     height={450}
     fit="cover"
-    class="h-auto w-45 rounded-[0.875rem]"
+    class:list={['h-auto rounded-[0.875rem]', isHome ? 'w-[clamp(11.25rem,18vw,17.5rem)]' : 'w-45']}
   />
 </footer>
