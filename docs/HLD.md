@@ -51,7 +51,7 @@ flowchart TD
     Missing --> Home
 ```
 
-The homepage runs in this order: intro, what I can build, products, experience timeline, latest posts, quotes, contact.
+The homepage runs in this order: intro, what I can build, products, experience timeline, tools, latest posts, quotes, contact.
 
 Each post is one page: a short summary first, then the detailed version.
 
