@@ -2,7 +2,7 @@
 
 The detail needed to build and maintain [yeshrajawat.com](https://yeshrajawat.com). Read the [high-level design](HLD.md) first for the purpose and the main decisions.
 
-**Status:** the site is built to this design. The deploy job, the CV and the first posts are still to come.
+**Status:** the site is built to this design. Connecting it to Cloudflare Pages, the CV and the first posts are still to come.
 
 ## 1. Tools
 
@@ -21,10 +21,10 @@ Exact versions are pinned by `package-lock.json`, and CI installs with `npm ci`.
 ## 2. Folder structure
 
 ```text
-.github/workflows/site.yml   checks every pull request, deploys master
+.github/workflows/site.yml   checks every pull request and master
 docs/                        HLD.md and LLD.md
 public/
-  .htaccess                  404 page, caching and security headers
+  _headers                   caching and security headers
   cv/                        the public CV, without a phone number
   favicon.svg, og.png, robots.txt
 src/
@@ -90,7 +90,7 @@ Parts that aren't ready are left out instead of leading nowhere: the Download CV
 
 ### Contact email
 
-Read from `CONTACT_EMAIL` at build time: `.env` locally, a GitHub Actions variable in CI. It still appears on the public page, but not in the source. Without it, the contact section shows LinkedIn and GitHub only.
+Read from `CONTACT_EMAIL` at build time: `.env` locally, a GitHub Actions variable in CI, and a build variable in Cloudflare Pages. It still appears on the public page, but not in the source. Without it, the contact section shows LinkedIn and GitHub only.
 
 ### Site data
 
@@ -279,57 +279,54 @@ Images use Astro's `<Image>` with set dimensions. Images below the first screen 
 
 ## 10. Server settings
 
-`public/.htaccess` is uploaded with the site:
+Cloudflare Pages reads `public/_headers`, which:
 
-- Shows `/404.html` for missing pages, with a 404 status
-- Caches `/_astro/` files for a year, since their names change with their content, and makes HTML revalidate
-- Sets `X-Content-Type-Options`, `Referrer-Policy` and a Content Security Policy that allows only the site's own files. Inline `style` attributes are the one exception, because highlighted code in posts uses them.
-- Turns off directory listings
+- Caches `/_astro/` files for a year, since their names change with their content
+- Sets `X-Content-Type-Options`, `Referrer-Policy` and a Content Security Policy that allows only the site's own files, with two exceptions: inline `style` attributes, because highlighted code in posts uses them, and Cloudflare Web Analytics
+
+Cloudflare Pages does the rest by default: it makes HTML revalidate and shows `/404.html` for missing pages, with a 404 status.
+
+When two rules in `_headers` set the same header, Cloudflare joins the values. Set each header in only one matching rule.
 
 The policy is tested on the built site first, because a wrong one can block styles.
 
 ## 11. Checks and deploy
 
-One workflow with two jobs.
+GitHub Actions tests the site. Cloudflare Pages builds and publishes it.
 
 ```mermaid
 flowchart LR
-    PR["Pull request"] --> Verify
-    Push["Push to master"] --> Verify
-    Verify["verify: check, build, test"] --> Gate{"On master?"}
-    Gate -- No --> Stop["Finish"]
-    Gate -- Yes --> Deploy["deploy: upload the tested files"]
-    Deploy --> Smoke["Check the live site"]
+    PR["Pull request"] --> Verify["verify: check, build, test"]
+    PR --> Preview["Cloudflare preview"]
+    Verify --> Merge["Merge into master"]
+    Preview --> Merge
+    Merge --> Live["Cloudflare builds and publishes"]
 ```
 
-**verify** runs `npm ci`, `astro check`, `astro build` and the Playwright tests, then saves `dist/` so the deployed files are the ones that were tested.
+**verify** runs `npm ci`, `astro check`, `astro build` and the Playwright tests, then saves `dist/`. It has read-only access to the repository, and third-party actions are pinned to a full commit ID.
 
-**deploy** runs only on `master`, one at a time, in a GitHub environment called `production` that only `master` can use:
+**Cloudflare Pages** settings:
 
-1. Stop unless `dist/index.html` exists and the target path ends in `/public_html`.
-2. Upload with `rsync` over SSH, using `--delay-updates --delete-after` so files switch over together at the end. `.well-known/` is never touched.
-3. Request the live homepage and check that it contains the new commit's ID, which the build adds in a `meta` tag.
-
-| Secret | Holds |
+| Setting | Value |
 |---|---|
-| `DEPLOY_HOST`, `DEPLOY_PORT`, `DEPLOY_USER` | SSH connection details |
-| `DEPLOY_PATH` | Full path to the site's `public_html` |
-| `DEPLOY_KEY` | A private key used only for this job |
-| `DEPLOY_KNOWN_HOSTS` | The server's identity, so the job can't be sent to another server |
+| Production branch | `master` |
+| Build command | `npm run build` |
+| Output folder | `dist` |
+| Node.js version | Read from `.nvmrc` |
+| Build variable | `CONTACT_EMAIL` |
+| Web Analytics | On |
 
-The workflow has read-only access to the repository, and third-party actions are pinned to a full commit ID.
-
-**To confirm before building this:** SSH needs a Hostinger plan above Single. If the current plan has no SSH, the upload step changes to FTPS and the rest stays the same.
+Cloudflare doesn't wait for **verify**. Protect `master` on GitHub so it needs a pull request with a passing `verify` check.
 
 ### First deploy
 
-1. Download a full copy of the current `public_html`.
-2. Run `rsync` with `--dry-run` and read the list of files it would delete.
-3. Deploy for real only once that list is understood.
+1. Connect the repository and check the site on its `pages.dev` address.
+2. Add `yeshrajawat.com` to Cloudflare, then change the nameservers at Hostinger, where the domain stays registered.
+3. Add the domain to the Pages project and check the live site before the Hostinger hosting ends.
 
 ### Rollback
 
-Revert the merge on `master`, and the workflow deploys the previous version. If GitHub is unavailable, upload the last saved `dist/` by hand.
+Choose an earlier deployment in the Cloudflare dashboard, then revert the merge on `master` so the next deploy doesn't bring the problem back.
 
 ## 12. Tests
 
@@ -343,7 +340,7 @@ Revert the merge on `master`, and the workflow deploys the previous version. If 
 | No JavaScript | Main content and email address are still there |
 | Reduced motion | The timeline line is complete |
 | Email | Copy email puts the right address on the clipboard |
-| Privacy | No phone number or leftover template text in `dist/`, and no requests to other sites |
+| Privacy | No phone number or leftover template text in `dist/`, and no requests to other sites from the built files. Cloudflare adds its analytics script later, so check that on a live page. |
 
 External links are checked by hand before a release, so another site's outage can't block a deploy.
 

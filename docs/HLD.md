@@ -2,7 +2,7 @@
 
 How [yeshrajawat.com](https://yeshrajawat.com) is put together, and why. Read this first. The [low-level design](LLD.md) has the detail needed to build it.
 
-**Status:** the site is built to this design. Automatic deploys, the CV and the first posts are still to come.
+**Status:** the site is built to this design. Connecting it to Cloudflare Pages, the CV and the first posts are still to come.
 
 ## 1. Purpose
 
@@ -26,7 +26,7 @@ Everyone sees the same site. Asking visitors who they are would put a question i
 ### Out of scope
 
 - Contact form, comments, accounts or any server-side code
-- Analytics and cookies
+- Cookies, or analytics that identify visitors
 - A content management system
 - Different layouts for different visitors
 
@@ -67,7 +67,7 @@ flowchart LR
     end
     Build["Astro build"]
     Dist["Finished HTML, CSS, images"]
-    Host["Hostinger web server"]
+    Host["Cloudflare Pages"]
     Visitor["Visitor's browser"]
 
     Content --> Build
@@ -82,8 +82,8 @@ flowchart LR
 | Content | Words and facts. Editing it needs no knowledge of the layout. |
 | Components | Turn content into page sections. |
 | Astro build | Checks the content, creates the pages and optimises images. |
-| Hostinger | Serves the files over HTTPS. |
-| Browser | Shows the page. JavaScript is only used to copy the email address. |
+| Cloudflare Pages | Builds `master` and serves the files over HTTPS. |
+| Browser | Shows the page. The site's own JavaScript only copies the email address. Cloudflare adds a small script that counts visits. |
 
 There is no database, API or background job.
 
@@ -94,19 +94,18 @@ sequenceDiagram
     actor Dev as Yesh
     participant GH as GitHub
     participant CI as GitHub Actions
-    participant Host as Hostinger
+    participant CF as Cloudflare Pages
 
     Dev->>GH: Open a pull request
     GH->>CI: Check content, build and test
     CI-->>GH: Pass or fail
+    GH->>CF: Build a preview
+    CF-->>GH: Preview link
     Dev->>GH: Merge into master
-    GH->>CI: Check, build and test again
-    CI->>Host: Upload the finished files over SSH
-    CI->>Host: Request the live homepage
-    Host-->>CI: Confirm the new version is live
+    GH->>CF: Build and publish the live site
 ```
 
-A failed check stops the deploy, and the current site stays up. Pull requests never receive the deploy credentials.
+If a Cloudflare build fails, the current site stays up. Cloudflare doesn't wait for the tests, so `master` must only accept pull requests that passed them.
 
 ## 5. Technology choices
 
@@ -116,8 +115,9 @@ A failed check stops the deploy, and the current site stays up. Pull requests ne
 | **Tailwind CSS** | Already used in this project. Design values live in one place. | Plain CSS, which would also work but needs more naming rules |
 | **No React at launch** | Nothing on the site needs it. It can be added for a single component later. | Keeping React everywhere, which would send code that visitors don't need |
 | **Markdown in Git** | Posts are versioned, reviewed and portable | A hosted CMS, which adds an account and a dependency for one author |
-| **Hostinger** | Already hosts the domain | Moving to another static host, which has no clear benefit yet |
-| **GitHub Actions** | The code is already on GitHub, and it keeps the site and repository in step | Uploading by hand, which is how the two drifted apart before |
+| **Cloudflare Pages** | Free for a static site, deploys from GitHub without stored credentials, and gives each branch a preview | Hostinger, which hosted the previous version. It costs money each year and needs an upload job. |
+| **GitHub Actions** | Runs the checks and browser tests on every pull request | Testing only by hand, which is easy to forget |
+| **Cloudflare Web Analytics** | Shows which pages are read, without cookies | Google Analytics, which is heavier and uses cookies |
 | **Self-hosted font** | No request to another company when a page loads | Google Fonts |
 
 ## 6. Qualities the design protects
@@ -126,8 +126,8 @@ A failed check stops the deploy, and the current site stays up. Pull requests ne
 |---|---|
 | Speed | Static pages, resized images, one font family, almost no JavaScript |
 | Accessibility | WCAG 2.2 AA as the target: contrast, keyboard use, headings, reduced motion |
-| Privacy | No cookies, trackers or third-party requests |
-| Security | No server code or user input. Deploy credentials stay in GitHub's encrypted secrets. |
+| Privacy | No cookies or advertising trackers. The only outside service is Cloudflare Web Analytics, which counts visits without identifying people. |
+| Security | No server code or user input, and no deploy credentials to store. |
 | Search and sharing | Real HTML, page descriptions, a sitemap, an RSS feed and preview images |
 | Maintainability | Content is separate from layout and checked on every build |
 
@@ -136,10 +136,10 @@ A failed check stops the deploy, and the current site stays up. Pull requests ne
 | Risk or trade-off | Response |
 |---|---|
 | The repository is public, so committed drafts are public too | Keep unapproved drafts out of the repository until they are ready to publish |
-| A bad deploy could delete files on the server | Back up before the first deploy, do a trial run, and refuse to run if the target or build looks wrong |
-| The deploy key can reach the whole hosting account | Use a key made only for this job, limit it to `master`, and replace it if it may have leaked |
+| Cloudflare deploys `master` without waiting for GitHub Actions | Protect `master` so changes need a pull request with a passing `verify` check |
+| A bad version could go live | Check the preview before merging, and roll back in the Cloudflare dashboard |
 | Publishing needs a Git commit | Fine for one technical author |
-| Without analytics, nobody knows which posts are read | Accepted at launch. A privacy-friendly counter can be added later. |
+| Ad blockers hide some visits from analytics | Read the numbers as trends, not exact counts |
 | The scroll effect on the timeline isn't supported by every browser | Those visitors see the completed line, and no content depends on it |
 
 ## 8. Possible next steps

@@ -9,7 +9,7 @@ export default defineConfig({
   // Comments in the default code theme are too faint to read comfortably.
   markdown: { shikiConfig: { theme: 'github-dark-default' } },
   // Styles and scripts stay in their own files so the security policy in
-  // public/.htaccess can block all inline code.
+  // public/_headers can block all inline code.
   build: { inlineStylesheets: 'never' },
   vite: {
     plugins: [tailwindcss()],

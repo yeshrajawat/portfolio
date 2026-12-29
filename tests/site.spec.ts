@@ -7,7 +7,7 @@ const files = readdirSync('dist', { recursive: true, encoding: 'utf8' });
 const pages = files
   .filter((file) => file.endsWith('.html'))
   .map((file) => `/${file.replaceAll('\\', '/').replace(/index\.html$/, '')}`);
-const policy = readFileSync('public/.htaccess', 'utf8').match(/Content-Security-Policy "(.+)"/)![1];
+const policy = readFileSync('public/_headers', 'utf8').match(/Content-Security-Policy: (.+)/)![1];
 
 /** Serves pages with the live security policy and records anything that goes wrong. */
 async function watch(page: Page) {
