@@ -82,7 +82,7 @@ flowchart TD
 | `PostList` | `posts`, `limit?` | Homepage shows 3, the blog list shows all |
 | `PostSummary` | `summary` | Problem, what I did, result |
 | `Quotes` | `quotes` | Full quotes shown together, not in a carousel. The first is largest, and each has a highlighted phrase |
-| `Contact` | `site` | Email, LinkedIn, GitHub and photo |
+| `Contact` | `site` | Email, LinkedIn, GitHub and logo |
 | `CopyEmail` | `email` | Copies the address |
 
 Only `JsonportTour` and `CopyEmail` use JavaScript. Every homepage section is at least one screen tall (`.page`), and grows when its content needs more, such as Experience on a phone.
