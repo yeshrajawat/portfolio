@@ -35,6 +35,7 @@ The tests use your installed copy of Google Chrome.
 |---|---|
 | Name, headline, links | `src/data/site.ts` |
 | Products | `src/data/products.ts` |
-| Jobs and education | `src/data/experience.ts` |
+| Jobs | `src/data/experience.ts` |
+| Tools | `src/data/tools.ts`, with icons in `src/assets/icons/tools/` |
 | Quotes | `src/data/quotes.ts` |
 | Blog posts | Add a Markdown file to `src/content/blog/` |
