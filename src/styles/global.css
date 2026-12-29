@@ -13,11 +13,12 @@
   --color-accent-field: #c92c06;
   --color-night: #141414;
   --color-night-muted: #c9ccd0;
+  --color-night-card: #26292c;
   --color-line: #ff4b1f;
 
   --text-hero: clamp(2.625rem, min(9.2vw, 19svh), 10rem);
   --text-section: clamp(2.5rem, min(7vw, 13svh), 6.5rem);
-  --text-marker: clamp(4.75rem, min(11vw, 17svh), 10rem);
+  --text-marker: clamp(3.5rem, min(5vw, 8svh), 5.5rem);
   --text-product: clamp(2.125rem, 4.4vw, 3.5rem);
   --text-post: clamp(2.25rem, 5vw, 4rem);
 }
@@ -31,6 +32,7 @@
     --color-muted: #b4b9be;
     --color-accent-text: #ff6a42;
     --color-night: #0c0d0e;
+    --color-night-card: #1d2023;
   }
 }
 

@@ -118,9 +118,9 @@ interface TimelineEntry {
   marker: string;        // "Now", "2021"
   title: string;         // role or degree
   place: string;
-  period: string;        // "January 2023 to today"
+  period: string;        // "June 2025 to today"
   current: boolean;      // true only for the current job
-  results: { headline: string; detail: string }[];
+  results: { headline: string; detail: string }[]; // cards, three at most
 }
 
 interface Quote {
@@ -208,7 +208,7 @@ Archivo Variable, with system fonts as fallback. Headings use weight 800 and wid
 |---|---|
 | Homepage headline | `clamp(42px, 8.4vw, 116px)` |
 | Section heading | `clamp(40px, 7vw, 92px)` |
-| Timeline marker | `clamp(76px, 14vw, 184px)` |
+| Timeline marker | `clamp(56px, min(5vw, 8svh), 88px)` |
 | Post title | `clamp(36px, 5vw, 64px)` |
 | Post text | 18px, at most 68 characters a line |
 
@@ -220,7 +220,7 @@ Layouts wrap by available space (`flex-wrap`, `auto-fit` grids) and need few bre
 
 ## 6. Timeline
 
-An ordered list (`ol`), so it reads correctly without styles. The line and markers are decorative and hidden from screen readers.
+An ordered list (`ol`), so it reads correctly without styles. Every entry has the same shape: marker, title and dates, then a card for each result. The line and markers are decorative and hidden from screen readers.
 
 ```css
 .timeline-line {

@@ -100,7 +100,7 @@ test('shows the main content without JavaScript', async ({ browser }) => {
   const page = await context.newPage();
   await page.goto('/');
   await expect(page.getByRole('heading', { name: 'What I can build' })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Software Engineer, RoboMQ' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Software Engineer', exact: true })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Copy email' })).toBeHidden();
   await context.close();
 });
