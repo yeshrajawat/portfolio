@@ -207,6 +207,15 @@ test.describe('JSONPort tour', () => {
   });
 });
 
+test('shows the JSONPort recording large on wide screens', async ({ page }) => {
+  for (const [width, height] of [[1280, 720], [1440, 900], [1920, 1080]]) {
+    await page.setViewportSize({ width, height });
+    await page.goto('/');
+    const box = await page.locator('.tour-screen').boundingBox();
+    expect(box!.width, `at ${width}x${height}`).toBeGreaterThan(width * 0.55);
+  }
+});
+
 test('keeps the JSONPort picture if the recording fails to load', async ({ page }) => {
   await page.route('**/*.mp4', (route) => route.abort());
   await page.goto('/');
