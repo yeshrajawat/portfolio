@@ -82,7 +82,7 @@ flowchart TD
 | `Timeline` | `experience` | See section 6 |
 | `LatestPosts` | `posts` | The newest three on the homepage, the first one largest |
 | `ToolLogo` | `icon`, `class` | A tool's logo in its own colour on a small square, used by `Tools` and `Tags` |
-| `PostList` | `posts` | Every post, on the blog page |
+| `PostList` | `posts` | Every post as a tile, on the blog page. |
 | `PostSummary` | `summary` | Problem, what I did, result |
 | `Tools` | `tools` | Icons in groups, all visible at once. They grow in with the scroll |
 | `Quotes` | `quotes` | Full quotes shown together, not in a carousel. The first is largest, and each has a highlighted phrase |
@@ -147,7 +147,7 @@ import { z } from 'astro/zod';
 
 const blog = defineCollection({
   loader: glob({ base: './src/content/blog', pattern: '**/*.md' }),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     title: z.string().max(70),
     published: z.coerce.date(),
     updated: z.coerce.date().optional(),
@@ -160,6 +160,8 @@ const blog = defineCollection({
     /** Product name from src/data/products.ts. Its icon is shown beside the title. */
     project: z.string().optional(),
     draft: z.boolean().default(false),
+    /** The picture on the post's tile on the blog page. */
+    cover: image().optional(),
   }),
 });
 
@@ -167,7 +169,7 @@ export const collections = { blog };
 ```
 
 - The file name becomes the address: `building-jsonport.md` is served at `/blog/building-jsonport/`.
-- `summary` is written once. The post and the blog list show all of it. The homepage, page description and feed use `summary.problem`.
+- `summary` is written once. The post shows all of it. The blog page, page description and feed use `summary.problem`; the homepage uses the result for its largest tile.
 - A missing or overlong field fails the build and names the file.
 - `draft: true` hides a post from the built site, but **the file is still public on GitHub**. Unapproved drafts stay out of the repository.
 - One helper, `getPublishedPosts()`, removes drafts and sorts by date. Every page and the feed use it.

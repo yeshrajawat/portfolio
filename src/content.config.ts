@@ -4,7 +4,7 @@ import { z } from 'astro/zod';
 
 const blog = defineCollection({
   loader: glob({ base: './src/content/blog', pattern: '**/*.md' }),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     title: z.string().max(70),
     published: z.coerce.date(),
     updated: z.coerce.date().optional(),
@@ -18,6 +18,8 @@ const blog = defineCollection({
     project: z.string().optional(),
     // Hides a post from the site only. The file is still public on GitHub.
     draft: z.boolean().default(false),
+    /** The picture on the post's tile on the blog page. */
+    cover: image().optional(),
   }),
 });
 
