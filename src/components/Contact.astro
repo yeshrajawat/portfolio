@@ -1,0 +1,37 @@
+---
+import { Image } from 'astro:assets';
+import CopyEmail from './CopyEmail.astro';
+import photo from '@/assets/yesh.png';
+import { site } from '@/data/site';
+---
+
+<footer
+  id="contact"
+  class="band flex flex-wrap items-end justify-between gap-10 bg-accent-field text-white"
+>
+  <div class="flex min-w-0 flex-[999_1_32rem] flex-col gap-7">
+    <h2 class="display text-section">Hiring for backend or AI work? Get in touch.</h2>
+    <div class="flex flex-wrap items-center gap-x-6 gap-y-3">
+      {
+        site.email && (
+          <>
+            <a href={`mailto:${site.email}`} class="text-link text-[1.375rem]">
+              {site.email}
+            </a>
+            <CopyEmail email={site.email} />
+          </>
+        )
+      }
+      <a href={site.linkedin} class="text-link">LinkedIn</a>
+      <a href={site.github} class="text-link">GitHub</a>
+    </div>
+  </div>
+  <Image
+    src={photo}
+    alt={site.name}
+    width={360}
+    height={450}
+    fit="cover"
+    class="h-auto w-45 rounded-[0.875rem]"
+  />
+</footer>

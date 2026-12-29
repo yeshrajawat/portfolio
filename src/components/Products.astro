@@ -1,0 +1,71 @@
+---
+import { Image } from 'astro:assets';
+import { products } from '@/data/products';
+
+const featured = products.find((product) => product.featured)!;
+const others = products.filter((product) => !product.featured);
+const panels = ['bg-panel', 'bg-surface'];
+---
+
+<section id="products" aria-labelledby="products-title">
+  <h2 id="products-title" class="sr-only">Products</h2>
+
+  <article
+    class="flex flex-col gap-9 bg-accent-field px-[clamp(1rem,3.5vw,3rem)] pt-[clamp(2.25rem,5vw,4rem)] text-white"
+  >
+    <div class="flex flex-wrap items-end justify-between gap-x-10 gap-y-5">
+      <h3 class="display text-section">{featured.name}</h3>
+      <div class="flex max-w-[32.5rem] flex-[1_1_21rem] flex-col gap-3.5">
+        <p>{featured.description}</p>
+        <div class="flex flex-wrap items-center gap-x-6 gap-y-2">
+          <a href={featured.primary.href} class="button bg-white text-[#141414]">
+            {featured.primary.label}
+          </a>
+          <a href={featured.source} class="text-link" aria-label={`Source code for ${featured.name}`}>
+            Source
+          </a>
+        </div>
+      </div>
+    </div>
+    <Image
+      src={featured.image}
+      alt={featured.imageAlt}
+      widths={[480, 800, 1200, 1440]}
+      sizes="94vw"
+      class="w-full rounded-t-[0.875rem]"
+    />
+  </article>
+
+  <div id="mac-apps" class="grid grid-cols-[repeat(auto-fit,minmax(min(26rem,100%),1fr))]">
+    {
+      others.map((product, index) => (
+        <article
+          class:list={[
+            'flex flex-col justify-between gap-8 px-[clamp(1rem,3.5vw,3rem)] py-[clamp(1.75rem,4vw,3.5rem)]',
+            panels[index % panels.length],
+          ]}
+        >
+          <div class="flex flex-col items-start gap-3.5">
+            <h3 class="display text-product">{product.name}</h3>
+            <p>{product.description}</p>
+            <div class="flex flex-wrap items-center gap-x-6 gap-y-2">
+              <a href={product.primary.href} class="button bg-ink text-ground">
+                {product.primary.label}
+              </a>
+              <a href={product.source} class="text-link" aria-label={`Source code for ${product.name}`}>
+                Source
+              </a>
+            </div>
+          </div>
+          <Image
+            src={product.image}
+            alt={product.imageAlt}
+            widths={[330, 535]}
+            sizes="330px"
+            class="w-full max-w-[20.625rem] rounded-xl"
+          />
+        </article>
+      ))
+    }
+  </div>
+</section>

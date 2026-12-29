@@ -2,7 +2,7 @@
 
 How [yeshrajawat.com](https://yeshrajawat.com) is put together, and why. Read this first. The [low-level design](LLD.md) has the detail needed to build it.
 
-**Status:** agreed design, written before the build. It will be corrected after the build to match what was actually made.
+**Status:** the site is built to this design. Automatic deploys, the CV and the first posts are still to come.
 
 ## 1. Purpose
 

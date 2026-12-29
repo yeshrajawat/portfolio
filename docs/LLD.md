@@ -2,7 +2,7 @@
 
 The detail needed to build and maintain [yeshrajawat.com](https://yeshrajawat.com). Read the [high-level design](HLD.md) first for the purpose and the main decisions.
 
-**Status:** agreed design, written before the build. It will be corrected after the build to match what was actually made.
+**Status:** the site is built to this design. The deploy job, the CV and the first posts are still to come.
 
 ## 1. Tools
 
@@ -82,9 +82,15 @@ flowchart TD
 | `Contact` | `site` | Email, LinkedIn, GitHub and photo |
 | `CopyEmail` | `email` | The only component with JavaScript |
 
+Parts that aren't ready are left out instead of leading nowhere: the Download CV button needs the PDF in `public/cv/`, and the Blog link and homepage posts need at least one published post.
+
 `CopyEmail` starts hidden and appears only when the browser can copy. After a click it says "Copied" in a live region. If copying fails, it asks the visitor to select the address, which is always visible as a normal link.
 
 ## 4. Content
+
+### Contact email
+
+Read from `CONTACT_EMAIL` at build time: `.env` locally, a GitHub Actions variable in CI. It still appears on the public page, but not in the source. Without it, the contact section shows LinkedIn and GitHub only.
 
 ### Site data
 
@@ -218,6 +224,11 @@ An ordered list (`ol`), so it reads correctly without styles. The line and marke
   @supports (animation-timeline: view()) {
     .timeline-line {
       animation: draw linear both;
+    }
+
+    /* Kept in its own rule: the CSS minifier would fold the timeline into the
+       shorthand above, which browsers reject. */
+    .timeline > .timeline-line {
       animation-timeline: view();
       animation-range: entry 40% exit 10%;
     }
@@ -272,7 +283,7 @@ Images use Astro's `<Image>` with set dimensions. Images below the first screen 
 
 - Shows `/404.html` for missing pages, with a 404 status
 - Caches `/_astro/` files for a year, since their names change with their content, and makes HTML revalidate
-- Sets `X-Content-Type-Options`, `Referrer-Policy` and a Content Security Policy that allows only the site's own files
+- Sets `X-Content-Type-Options`, `Referrer-Policy` and a Content Security Policy that allows only the site's own files. Inline `style` attributes are the one exception, because highlighted code in posts uses them.
 - Turns off directory listings
 
 The policy is tested on the built site first, because a wrong one can block styles.
@@ -331,6 +342,7 @@ Revert the merge on `master`, and the workflow deploys the previous version. If 
 | Accessibility | No axe violations in light or dark mode |
 | No JavaScript | Main content and email address are still there |
 | Reduced motion | The timeline line is complete |
+| Email | Copy email puts the right address on the clipboard |
 | Privacy | No phone number or leftover template text in `dist/`, and no requests to other sites |
 
 External links are checked by hand before a release, so another site's outage can't block a deploy.

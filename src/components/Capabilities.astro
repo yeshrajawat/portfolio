@@ -1,0 +1,47 @@
+---
+import { getPublishedPosts } from '@/lib/posts';
+
+const aiPost = (await getPublishedPosts()).find(({ data }) => data.tags.includes('AI agents'));
+
+const items = [
+  {
+    name: 'Backend services',
+    detail: 'Java, Spring Boot and C# services that connect business systems and keep running.',
+    link: { label: 'See my work at RoboMQ', href: '#experience' },
+  },
+  {
+    name: 'Web apps',
+    detail: 'Fast tools that run in the browser, built with React.',
+    link: { label: 'See JSONPort', href: '#products' },
+  },
+  {
+    name: 'Mac apps',
+    detail: 'Small native Swift apps that each do one job.',
+    link: { label: 'See LidAwake and FloatNote', href: '#mac-apps' },
+  },
+  {
+    name: 'With AI agents',
+    detail: 'I work with coding agents like Claude Code, from first draft to release.',
+    link: aiPost
+      ? { label: 'Read how I use them', href: `/blog/${aiPost.id}/` }
+      : { label: 'See LidAwake’s code', href: 'https://github.com/yeshrajawat/LidAwake' },
+  },
+];
+---
+
+<section class="band flex flex-col gap-9 bg-surface" aria-labelledby="build-title">
+  <h2 id="build-title" class="display text-section">What I can build</h2>
+  <ul class="grid grid-cols-[repeat(auto-fit,minmax(min(15.5rem,100%),1fr))] gap-8">
+    {
+      items.map(({ name, detail, link }) => (
+        <li class="flex flex-col gap-2 border-t-3 border-ink pt-4.5">
+          <h3 class="display text-[1.625rem] leading-[1.1]! tracking-[-0.015em]!">{name}</h3>
+          <p class="grow">{detail}</p>
+          <a href={link.href} class="text-link text-accent-text">
+            {link.label}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</section>

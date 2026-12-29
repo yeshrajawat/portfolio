@@ -1,0 +1,21 @@
+---
+import { site } from '@/data/site';
+---
+
+<section class="band flex flex-col gap-8 pt-6! pb-12!">
+  <h1 class="display text-hero leading-[0.93]! tracking-[-0.045em]!">{site.headline}</h1>
+  <div class="flex flex-wrap items-center justify-between gap-6">
+    <p class="max-w-[36rem] flex-[1_1_20rem] text-[1.3125rem] leading-[1.4]">{site.intro}</p>
+    <div class="flex flex-wrap gap-3">
+      <a href="#contact" class="button bg-accent-field text-white">Contact me</a>
+      {
+        site.cv && (
+          <a href={site.cv} class="button bg-ink text-ground" download>
+            Download CV
+          </a>
+        )
+      }
+      <a href="#products" class="button bg-surface text-ink">Try my tools</a>
+    </div>
+  </div>
+</section>

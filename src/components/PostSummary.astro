@@ -1,0 +1,23 @@
+---
+interface Props {
+  summary: { problem: string; action: string; result: string };
+}
+
+const { problem, action, result } = Astro.props.summary;
+const parts = [
+  ['Problem', problem],
+  ['What I did', action],
+  ['Result', result],
+];
+---
+
+<dl class="grid grid-cols-[repeat(auto-fit,minmax(min(15rem,100%),1fr))] gap-x-8 gap-y-4">
+  {
+    parts.map(([term, text]) => (
+      <div>
+        <dt class="font-bold">{term}</dt>
+        <dd class="text-muted">{text}</dd>
+      </div>
+    ))
+  }
+</dl>

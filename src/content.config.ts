@@ -1,0 +1,22 @@
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
+
+const blog = defineCollection({
+  loader: glob({ base: './src/content/blog', pattern: '**/*.md' }),
+  schema: z.object({
+    title: z.string().max(70),
+    published: z.coerce.date(),
+    updated: z.coerce.date().optional(),
+    summary: z.object({
+      problem: z.string().max(160),
+      action: z.string().max(240),
+      result: z.string().max(240),
+    }),
+    tags: z.array(z.string()).min(1).max(5),
+    // Hides a post from the site only. The file is still public on GitHub.
+    draft: z.boolean().default(false),
+  }),
+});
+
+export const collections = { blog };
