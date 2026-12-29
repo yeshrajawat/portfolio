@@ -152,6 +152,7 @@
     .tour-screen {
       width: min(100vw - 2 * clamp(1rem, 3.5vw, 3rem) - 16rem, (100svh - 2 * var(--band-y) - max(7.75rem, var(--text-section)) - 2rem) * 16 / 9);
       min-width: 30rem;
+      max-width: none;
       aspect-ratio: 16 / 9;
     }
 
