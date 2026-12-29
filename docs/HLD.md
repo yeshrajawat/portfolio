@@ -2,7 +2,7 @@
 
 How [yeshrajawat.com](https://yeshrajawat.com) is put together, and why. Read this first. The [low-level design](LLD.md) has the detail needed to build it.
 
-**Status:** the site is built to this design. Connecting it to Cloudflare Pages, the CV and the first posts are still to come.
+**Status:** the site is built to this design. Connecting it to Cloudflare Workers, the CV and the first posts are still to come.
 
 ## 1. Purpose
 
@@ -67,7 +67,7 @@ flowchart LR
     end
     Build["Astro build"]
     Dist["Finished HTML, CSS, images"]
-    Host["Cloudflare Pages"]
+    Host["Cloudflare Workers"]
     Visitor["Visitor's browser"]
 
     Content --> Build
@@ -82,7 +82,7 @@ flowchart LR
 | Content | Words and facts. Editing it needs no knowledge of the layout. |
 | Components | Turn content into page sections. |
 | Astro build | Checks the content, creates the pages and optimises images. |
-| Cloudflare Pages | Builds `master` and serves the files over HTTPS. |
+| Cloudflare Workers | Builds `master` and serves the files over HTTPS. |
 | Browser | Shows the page. The site's own JavaScript only copies the email address. Cloudflare adds a small script that counts visits. |
 
 There is no database, API or background job.
@@ -94,7 +94,7 @@ sequenceDiagram
     actor Dev as Yesh
     participant GH as GitHub
     participant CI as GitHub Actions
-    participant CF as Cloudflare Pages
+    participant CF as Cloudflare Workers
 
     Dev->>GH: Open a pull request
     GH->>CI: Check content, build and test
@@ -115,7 +115,7 @@ If a Cloudflare build fails, the current site stays up. Cloudflare doesn't wait 
 | **Tailwind CSS** | Already used in this project. Design values live in one place. | Plain CSS, which would also work but needs more naming rules |
 | **No React at launch** | Nothing on the site needs it. It can be added for a single component later. | Keeping React everywhere, which would send code that visitors don't need |
 | **Markdown in Git** | Posts are versioned, reviewed and portable | A hosted CMS, which adds an account and a dependency for one author |
-| **Cloudflare Pages** | Free for a static site, deploys from GitHub without stored credentials, and gives each branch a preview | Hostinger, which hosted the previous version. It costs money each year and needs an upload job. |
+| **Cloudflare Workers** | Free for a static site, deploys from GitHub without stored credentials, and gives each branch a preview | Hostinger, which hosted the previous version. It costs money each year and needs an upload job. |
 | **GitHub Actions** | Runs the checks and browser tests on every pull request | Testing only by hand, which is easy to forget |
 | **Cloudflare Web Analytics** | Shows which pages are read, without cookies | Google Analytics, which is heavier and uses cookies |
 | **Self-hosted font** | No request to another company when a page loads | Google Fonts |

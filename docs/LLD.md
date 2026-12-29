@@ -2,7 +2,7 @@
 
 The detail needed to build and maintain [yeshrajawat.com](https://yeshrajawat.com). Read the [high-level design](HLD.md) first for the purpose and the main decisions.
 
-**Status:** the site is built to this design. Connecting it to Cloudflare Pages, the CV and the first posts are still to come.
+**Status:** the site is built to this design. Connecting it to Cloudflare Workers, the CV and the first posts are still to come.
 
 ## 1. Tools
 
@@ -42,6 +42,7 @@ src/
     blog/[id].astro
   styles/global.css          design values and base styles
 tests/                       Playwright tests
+wrangler.jsonc               what Cloudflare publishes
 ```
 
 `src/fetch.ts` must not be used as a file name, because Astro 7 reserves it.
@@ -90,7 +91,7 @@ Parts that aren't ready are left out instead of leading nowhere: the Download CV
 
 ### Contact email
 
-Read from `CONTACT_EMAIL` at build time: `.env` locally, a GitHub Actions variable in CI, and a build variable in Cloudflare Pages. It still appears on the public page, but not in the source. Without it, the contact section shows LinkedIn and GitHub only.
+Read from `CONTACT_EMAIL` at build time: `.env` locally, a GitHub Actions variable in CI, and a build variable in Cloudflare Workers. It still appears on the public page, but not in the source. Without it, the contact section shows LinkedIn and GitHub only.
 
 ### Site data
 
@@ -279,12 +280,12 @@ Images use Astro's `<Image>` with set dimensions. Images below the first screen 
 
 ## 10. Server settings
 
-Cloudflare Pages reads `public/_headers`, which:
+Cloudflare Workers reads `public/_headers`, which:
 
 - Caches `/_astro/` files for a year, since their names change with their content
 - Sets `X-Content-Type-Options`, `Referrer-Policy` and a Content Security Policy that allows only the site's own files, with two exceptions: inline `style` attributes, because highlighted code in posts uses them, and Cloudflare Web Analytics
 
-Cloudflare Pages does the rest by default: it makes HTML revalidate and shows `/404.html` for missing pages, with a 404 status.
+`wrangler.jsonc` publishes `dist/` and shows `/404.html` for missing pages, with a 404 status. It has no server code, so requests are free. Cloudflare makes HTML revalidate by default.
 
 When two rules in `_headers` set the same header, Cloudflare joins the values. Set each header in only one matching rule.
 
@@ -292,7 +293,7 @@ The policy is tested on the built site first, because a wrong one can block styl
 
 ## 11. Checks and deploy
 
-GitHub Actions tests the site. Cloudflare Pages builds and publishes it.
+GitHub Actions tests the site. Cloudflare Workers builds and publishes it.
 
 ```mermaid
 flowchart LR
@@ -305,13 +306,14 @@ flowchart LR
 
 **verify** runs `npm ci`, `astro check`, `astro build` and the Playwright tests, then saves `dist/`. It has read-only access to the repository, and third-party actions are pinned to a full commit ID.
 
-**Cloudflare Pages** settings:
+**Cloudflare Workers** settings:
 
 | Setting | Value |
 |---|---|
 | Production branch | `master` |
 | Build command | `npm run build` |
-| Output folder | `dist` |
+| Deploy command | `npx wrangler deploy` |
+| Output folder | `dist`, set in `wrangler.jsonc` |
 | Node.js version | Read from `.nvmrc` |
 | Build variable | `CONTACT_EMAIL` |
 | Web Analytics | On |
@@ -320,9 +322,9 @@ Cloudflare doesn't wait for **verify**. Protect `master` on GitHub so it needs a
 
 ### First deploy
 
-1. Connect the repository and check the site on its `pages.dev` address.
+1. Connect the repository and check the site on its `workers.dev` address.
 2. Add `yeshrajawat.com` to Cloudflare, then change the nameservers at Hostinger, where the domain stays registered.
-3. Add the domain to the Pages project and check the live site before the Hostinger hosting ends.
+3. Add the domain to the Worker and check the live site before the Hostinger hosting ends.
 
 ### Rollback
 
