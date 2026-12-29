@@ -15,9 +15,9 @@
   --color-night-muted: #c9ccd0;
   --color-line: #ff4b1f;
 
-  --text-hero: clamp(2.625rem, 8.4vw, 7.25rem);
-  --text-section: clamp(2.5rem, 7vw, 5.75rem);
-  --text-marker: clamp(4.75rem, 14vw, 11.5rem);
+  --text-hero: clamp(2.625rem, min(9.2vw, 19svh), 10rem);
+  --text-section: clamp(2.5rem, min(7vw, 13svh), 6.5rem);
+  --text-marker: clamp(4.75rem, min(11vw, 17svh), 10rem);
   --text-product: clamp(2.125rem, 4.4vw, 3.5rem);
   --text-post: clamp(2.25rem, 5vw, 4rem);
 }
@@ -37,7 +37,6 @@
 @layer base {
   html {
     color-scheme: light dark;
-    scroll-padding-top: 1.5rem;
   }
 
   body {
@@ -68,7 +67,80 @@
 
   .band {
     padding-inline: clamp(1rem, 3.5vw, 3rem);
-    padding-block: clamp(3rem, 7vw, 6rem);
+    --band-y: clamp(2.5rem, min(7vw, 7svh), 6rem);
+    padding-block: var(--band-y);
+  }
+
+  /* A homepage section: one screen long, or longer if its content needs it. */
+  .page {
+    min-height: 100svh;
+  }
+
+  /* The JSONPort recording. Its width follows the height left on the screen. */
+  .tour {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .tour-screen {
+    position: relative;
+    width: min(100%, max(18rem, 100svh - 25rem));
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: 0.875rem;
+    background: #ffffff;
+  }
+
+  .tour-tab {
+    position: relative;
+    display: block;
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.5rem 0.875rem;
+    overflow: hidden;
+    border-radius: 0.75rem;
+    text-align: left;
+  }
+
+  .tour-tab:enabled {
+    cursor: pointer;
+  }
+
+  .tour-tab:enabled:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .tour-tab[aria-current] {
+    background: #ffffff;
+    color: #141414;
+  }
+
+  .tour-tab[aria-current]::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: 4px;
+    background: var(--color-line);
+    transform: scaleX(var(--progress, 0));
+    transform-origin: left;
+  }
+
+  @media (min-width: 64rem) {
+    .tour {
+      grid-template-columns: minmax(14rem, 1fr) minmax(0, auto);
+      gap: 2rem;
+    }
+
+    .tour-screen {
+      width: min(100vw - 2 * clamp(1rem, 3.5vw, 3rem) - 16rem, (100svh - 2 * var(--band-y) - max(7.75rem, var(--text-section)) - 2rem) * 16 / 9);
+      min-width: 30rem;
+      aspect-ratio: 16 / 9;
+    }
+
+    .tour-tab {
+      padding: 0.75rem 1rem;
+    }
   }
 
   .button {
@@ -92,7 +164,7 @@
      where the browser supports it and the visitor hasn't asked for less motion. */
   .timeline {
     --rail: clamp(2.75rem, 6vw, 5.25rem);
-    --tail: clamp(3rem, 7vw, 6rem);
+    --tail: var(--band-y);
     position: relative;
     padding-left: var(--rail);
   }
@@ -118,7 +190,7 @@
   .timeline-dot {
     position: absolute;
     left: calc(var(--rail) * -1);
-    top: clamp(1rem, 4vw, 3.25rem);
+    top: calc(var(--text-marker) * 0.4 - 14px);
     width: 28px;
     height: 28px;
     border: 7px solid var(--color-line);
@@ -142,6 +214,13 @@
         animation-timeline: view();
         animation-range: entry 40% exit 10%;
       }
+
+      /* Here the whole timeline fits on one screen, so finish as it arrives. */
+      @media (min-width: 64rem) and (min-height: 40rem) {
+        .timeline > .timeline-line {
+          animation-range: entry 25% entry 100%;
+        }
+      }
     }
   }
 
@@ -156,6 +235,10 @@
 
   .prose > :first-child {
     margin-top: 0;
+  }
+
+  .prose :is(h2, h3) {
+    scroll-margin-top: 1.5rem;
   }
 
   .prose h2 {

@@ -58,6 +58,7 @@ flowchart TD
     Index --> Hero["Hero"]
     Index --> Can["Capabilities"]
     Index --> Prod["Products"]
+    Prod --> Tour["JsonportTour"]
     Index --> Time["Timeline"]
     Index --> List["PostList"]
     Index --> Quotes["Quotes"]
@@ -75,13 +76,18 @@ flowchart TD
 | `Header` | none | Skip link, logo with name, and links that work from any page (`/#products`) |
 | `Hero` | `site` | The page's only `h1`, plus Contact me, Download CV and Try my tools |
 | `Capabilities` | none | Four short items, each linking to its proof |
-| `Products` | `products` | JSONPort is large. LidAwake and FloatNote sit side by side. |
+| `Products` | `products` | JSONPort has its own screen. LidAwake and FloatNote sit side by side on the next. |
+| `JsonportTour` | None | A recording of the real app, with a tab for each tool |
 | `Timeline` | `experience` | See section 6 |
 | `PostList` | `posts`, `limit?` | Homepage shows 3, the blog list shows all |
 | `PostSummary` | `summary` | Problem, what I did, result |
 | `Quotes` | `quotes` | Shown together, not in a carousel |
 | `Contact` | `site` | Email, LinkedIn, GitHub and photo |
-| `CopyEmail` | `email` | The only component with JavaScript |
+| `CopyEmail` | `email` | Copies the address |
+
+Only `JsonportTour` and `CopyEmail` use JavaScript. Every homepage section is at least one screen tall (`.page`), and grows when its content needs more, such as Experience on a phone.
+
+`JsonportTour` downloads its clip when it scrolls into view, and pauses when it leaves. There is a wide clip and a square one for small screens, 1.7 MB and 1.4 MB. Cloudflare doesn't serve parts of a file, which Safari needs to stream video, so the clip is fetched whole and played from memory. Visitors who ask for less motion get stills instead. If the clip can't play, a picture and the list of tools remain. `scripts/record-jsonport.mjs` explains how to record it again.
 
 Parts that aren't ready are left out instead of leading nowhere: the Download CV button needs the PDF in `public/cv/`, and the Blog link and homepage posts need at least one published post.
 

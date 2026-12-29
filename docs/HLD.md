@@ -83,7 +83,7 @@ flowchart LR
 | Components | Turn content into page sections. |
 | Astro build | Checks the content, creates the pages and optimises images. |
 | Cloudflare Workers | Builds `master` and serves the files over HTTPS. |
-| Browser | Shows the page. The site's own JavaScript only copies the email address. Cloudflare adds a small script that counts visits. |
+| Browser | Shows the page. The site's own JavaScript plays the JSONPort recording and copies the email address. Cloudflare adds a small script that counts visits. |
 
 There is no database, API or background job.
 

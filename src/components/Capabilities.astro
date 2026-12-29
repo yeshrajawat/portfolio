@@ -29,15 +29,15 @@ const items = [
 ];
 ---
 
-<section class="band flex flex-col gap-9 bg-surface" aria-labelledby="build-title">
+<section class="band page flex flex-col gap-9 bg-surface" aria-labelledby="build-title">
   <h2 id="build-title" class="display text-section">What I can build</h2>
-  <ul class="grid grid-cols-[repeat(auto-fit,minmax(min(15.5rem,100%),1fr))] gap-8">
+  <ul class="flex grow flex-col">
     {
       items.map(({ name, detail, link }) => (
-        <li class="flex flex-col gap-2 border-t-3 border-ink pt-4.5">
-          <h3 class="display text-[1.625rem] leading-[1.1]! tracking-[-0.015em]!">{name}</h3>
-          <p class="grow">{detail}</p>
-          <a href={link.href} class="text-link text-accent-text">
+        <li class="grid grow content-center gap-x-10 gap-y-1.5 border-t-3 border-ink py-3 lg:grid-cols-[1.55fr_1fr_16rem] lg:items-center">
+          <h3 class="display text-[clamp(1.75rem,min(4.4vw,8svh),4.25rem)] leading-none!">{name}</h3>
+          <p class="max-w-[34ch] text-[clamp(1.125rem,1.5vw,1.375rem)]">{detail}</p>
+          <a href={link.href} class="text-link justify-self-start text-accent-text">
             {link.label}
           </a>
         </li>

@@ -1,0 +1,145 @@
+---
+import { Image } from 'astro:assets';
+import posterSquare from '@/assets/jsonport/poster-square.jpg';
+import posterWide from '@/assets/jsonport/poster-wide.jpg';
+import square from '@/assets/jsonport/tour-square.mp4?url';
+import wide from '@/assets/jsonport/tour-wide.mp4?url';
+import { tour } from '@/data/jsonport-tour';
+
+const alt = 'JSONPort showing a JSON document, with its tools listed on the left';
+---
+
+<div id="jsonport-tour" class="tour" data-wide={wide} data-square={square}>
+  <div class="flex flex-col gap-3 lg:justify-between">
+    <ol class="flex flex-wrap gap-x-1 gap-y-1 lg:flex-col lg:gap-1.5" aria-label="JSONPort tools">
+      {
+        tour.map((tool) => (
+          <li>
+            <button type="button" class="tour-tab" data-wide={tool.wide} data-square={tool.square} disabled>
+              <span class="block font-bold">{tool.name}</span>
+              <span class="hidden text-base leading-snug lg:block">{tool.detail}</span>
+            </button>
+          </li>
+        ))
+      }
+    </ol>
+    <button type="button" id="tour-toggle" class="text-link cursor-pointer self-start [&[hidden]]:hidden" hidden>
+      Pause
+    </button>
+  </div>
+  <div class="tour-screen">
+    <Image src={posterSquare} alt={alt} widths={[480, 720, 1020]} sizes="92vw" class="size-full lg:hidden" />
+    <Image src={posterWide} alt={alt} widths={[960, 1440, 1920]} sizes="70vw" class="hidden size-full lg:block" />
+    <video
+      class="absolute inset-0 size-full [&[hidden]]:hidden"
+      aria-label="Recording of JSONPort switching between its tools"
+      muted
+      loop
+      playsinline
+      hidden></video>
+  </div>
+</div>
+
+<script>
+  const root = document.querySelector<HTMLElement>('#jsonport-tour');
+  const video = root?.querySelector('video');
+  const toggle = root?.querySelector<HTMLButtonElement>('#tour-toggle');
+
+  if (root && video && toggle) {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('.tour-tab')];
+    const wideScreen = matchMedia('(min-width: 64rem)');
+    const lessMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    let paused = lessMotion.matches;
+    let visible = false;
+    let loading: Promise<void> | undefined;
+
+    const clip = () => (wideScreen.matches ? 'wide' : 'square');
+    const start = (index: number) => Number(tabs[index].dataset[clip()]);
+    const end = (index: number) => (index + 1 < tabs.length ? start(index + 1) : video.duration);
+
+    // Cloudflare doesn't serve parts of a file, which Safari needs to stream a
+    // video, so the whole clip is downloaded and played from memory.
+    const load = () =>
+      (loading ??= (async () => {
+        const response = await fetch(root.dataset[clip()]!);
+        if (!response.ok) throw new Error(`The recording returned ${response.status}`);
+        const previous = video.src;
+        const ready = new Promise<void>((resolve, reject) => {
+          video.addEventListener('loadeddata', () => resolve(), { once: true });
+          video.addEventListener('error', () => reject(video.error), { once: true });
+        });
+        video.src = URL.createObjectURL(await response.blob());
+        video.load();
+        if (previous) URL.revokeObjectURL(previous);
+        await ready;
+        toggle.hidden = false;
+      })());
+
+    const update = () => {
+      toggle.textContent = paused ? 'Play' : 'Pause';
+      if (visible && !paused) {
+        video.hidden = false;
+        video.play().catch(() => {});
+      } else {
+        video.pause();
+      }
+    };
+
+    // Without a playable clip, the still image and the list of tools remain.
+    const fail = () => {
+      video.hidden = true;
+      toggle.hidden = true;
+      for (const tab of tabs) tab.disabled = true;
+    };
+
+    const showProgress = () => {
+      const time = video.currentTime;
+      const current = tabs.findLastIndex((_, index) => time >= start(index) - 0.05);
+      tabs.forEach((tab, index) => {
+        if (index !== current) return tab.removeAttribute('aria-current');
+        tab.setAttribute('aria-current', 'true');
+        const done = (time - start(index)) / (end(index) - start(index));
+        tab.style.setProperty('--progress', String(Math.min(1, Math.max(0, done))));
+      });
+      if (!video.paused) requestAnimationFrame(showProgress);
+    };
+    video.addEventListener('play', showProgress);
+    video.addEventListener('seeked', showProgress);
+
+    tabs.forEach((tab, index) => {
+      tab.disabled = false;
+      tab.addEventListener('click', async () => {
+        try {
+          await load();
+        } catch {
+          return fail();
+        }
+        video.hidden = false;
+        // With less motion, show the tool's finished result as a still.
+        video.currentTime = lessMotion.matches ? end(index) - 0.6 : start(index);
+        paused = lessMotion.matches;
+        update();
+      });
+    });
+
+    toggle.addEventListener('click', () => {
+      paused = !paused;
+      update();
+    });
+
+    wideScreen.addEventListener('change', () => {
+      if (!loading) return;
+      loading = undefined;
+      load().then(update, fail);
+    });
+
+    new IntersectionObserver(
+      ([entry]) => {
+        visible = entry.isIntersecting;
+        if (visible && !paused) load().then(update, fail);
+        else update();
+      },
+      { threshold: 0.35 },
+    ).observe(root);
+  }
+</script>
