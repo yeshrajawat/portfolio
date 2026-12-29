@@ -4,44 +4,40 @@ import { experience } from '@/data/experience';
 
 <section
   id="experience"
-  class="band page flex flex-col gap-[clamp(1.5rem,4svh,4rem)] overflow-clip bg-night text-white"
+  class="band page flex flex-col gap-[clamp(1rem,2.8svh,2.5rem)] overflow-clip bg-night text-white"
   aria-labelledby="experience-title"
 >
   <h2 id="experience-title" class="display text-section">Experience</h2>
   <div class="timeline flex grow flex-col">
     <div class="timeline-track" aria-hidden="true"></div>
     <div class="timeline-line" aria-hidden="true"></div>
-    <ol class="flex grow flex-col justify-between gap-14 lg:gap-5">
+    <ol class="grid grow gap-12 lg:auto-rows-fr lg:gap-[clamp(0.625rem,1.7svh,1.25rem)]">
       {
-        experience.map((entry) => (
-          <li class="relative grid items-start gap-x-10 gap-y-5 lg:grid-cols-[calc(var(--text-marker)*2.5)_1fr]">
-            <span class="timeline-dot" data-current={entry.current || undefined} aria-hidden="true" />
-            <p
-              class:list={[
-                'display text-marker leading-[0.8]! tracking-[-0.06em]!',
-                entry.current && 'text-line',
-              ]}
-            >
-              {entry.marker}
-            </p>
-            <div class="flex flex-col gap-5 lg:gap-4">
-              <div>
-                <h3 class="display text-[clamp(1.625rem,2.3vw,2.375rem)] leading-[1.05]! tracking-[-0.02em]!">
-                  {entry.current ? `${entry.title}, ${entry.place}` : entry.title}
-                </h3>
-                <p class="mt-1.5 text-night-muted">{entry.current ? entry.period : `${entry.place}, ${entry.period}`}</p>
-              </div>
-              {entry.results.length > 0 && (
-              <div class:list={['grid gap-x-8 gap-y-5', entry.results.length > 1 && 'lg:grid-cols-3']}>
-              {entry.results.map(({ headline, detail }) => (
-                <div>
-                  <p class="text-[clamp(1.25rem,1.6vw,1.5rem)] leading-[1.2] font-bold text-pretty">{headline}</p>
-                  <p class="mt-1 text-night-muted lg:text-base">{detail}</p>
-                </div>
-              ))}
-              </div>
-              )}
+        experience.map(({ marker, title, place, period, current, results }) => (
+          <li class="relative grid gap-x-6 gap-y-4 lg:grid-cols-[minmax(20.5rem,1fr)_2.6fr]">
+            <span class="timeline-dot" data-current={current || undefined} aria-hidden="true" />
+            <div>
+              <p class:list={['display text-marker leading-[0.8]! tracking-[-0.05em]!', current && 'text-line']}>
+                {marker}
+              </p>
+              <h3 class="display mt-3 text-[clamp(1.25rem,1.55vw,1.875rem)] leading-[1.05]! tracking-[-0.02em]! lg:mt-[1.2svh]">
+                {title}
+              </h3>
+              <p class="mt-0.5 text-base leading-snug text-night-muted 2xl:text-lg 2xl:leading-snug">
+                {place}, {period}
+              </p>
             </div>
+            {/* The cards share rows, so their headlines line up however long the text is. */}
+            <ul class:list={['grid gap-3 lg:grid-rows-[1fr_auto_auto_1fr] lg:gap-x-4 lg:gap-y-0', results.length === 2 && 'lg:grid-cols-2', results.length === 3 && 'lg:grid-cols-[1fr_1.45fr_1fr]']}>
+              {results.map(({ headline, detail }) => (
+                <li class="rounded-[1.25rem] bg-night-card px-[clamp(1rem,1.4vw,1.75rem)] py-4 lg:row-span-4 lg:grid lg:grid-rows-subgrid lg:py-2">
+                  <p class="display lg:row-start-2 text-[clamp(2.25rem,min(2.8vw,5.2svh),3.5rem)] leading-none! tracking-[-0.04em]! lg:whitespace-nowrap text-line">
+                    {headline}
+                  </p>
+                  <p class="mt-1 lg:row-start-3 text-[clamp(1rem,1.15vw,1.375rem)] leading-[1.3] text-pretty">{detail}</p>
+                </li>
+              ))}
+            </ul>
           </li>
         ))
       }
