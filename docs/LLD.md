@@ -73,10 +73,10 @@ flowchart TD
 | Component | Input | Notes |
 |---|---|---|
 | `Seo` | `title`, `description`, `image?`, `type?` | Title, description, canonical link, preview tags |
-| `Header` | none | Skip link, logo with name, and links that work from any page (`/#products`) |
+| `Header` | none | Skip link, logo with name, and links that work from any page (`/#projects`) |
 | `Hero` | `site` | The page's only `h1`, plus Contact me, Download CV and Try my tools |
-| `Capabilities` | none | Four short items, each linking to its proof |
-| `Products` | `products` | JSONPort has its own screen. LidAwake and FloatNote sit side by side on the next. |
+| `Capabilities` | none | Four tiles, each with a picture of real work and a link to it |
+| `Products` | `products` | The Projects section. JSONPort has its own screen. LidAwake and FloatNote sit side by side on the next. |
 | `JsonportTour` | None | A recording of the real app, with a tab for each tool |
 | `Timeline` | `experience` | See section 6 |
 | `PostList` | `posts`, `limit?` | Homepage shows 3, the blog list shows all |

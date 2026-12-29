@@ -5,7 +5,7 @@ import { getPublishedPosts } from '@/lib/posts';
 
 const hasPosts = (await getPublishedPosts()).length > 0;
 const links = [
-  { label: 'Products', href: '/#products' },
+  { label: 'Projects', href: '/#projects' },
   { label: 'Experience', href: '/#experience' },
   ...(hasPosts ? [{ label: 'Blog', href: '/blog/' }] : []),
   { label: 'Contact', href: '#contact' },
