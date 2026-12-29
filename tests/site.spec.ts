@@ -159,6 +159,41 @@ test.describe('JSONPort tour', () => {
     expect(problems).toEqual([]);
   });
 
+  test('plays on phones that send no picture before playback starts', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 664 });
+    // iPhones behave like this, and the tests don't run on one.
+    await page.addInitScript(() => {
+      const played = new WeakSet<EventTarget>();
+      const play = HTMLMediaElement.prototype.play;
+      HTMLMediaElement.prototype.play = function () {
+        played.add(this);
+        return play.call(this);
+      };
+      addEventListener('loadeddata', (event) => played.has(event.target!) || event.stopImmediatePropagation(), true);
+    });
+    await page.goto('/');
+    const screen = page.locator('.tour-screen');
+    await screen.scrollIntoViewIfNeeded();
+    await expect.poll(() => time(page)).toBeGreaterThan(0.3);
+    expect((await screen.boundingBox())!.width).toBeGreaterThan(350);
+  });
+
+  test('offers Play when the phone refuses to start by itself', async ({ page }) => {
+    await page.addInitScript(() => {
+      let tapped = false;
+      addEventListener('pointerdown', () => (tapped = true), true);
+      const play = HTMLMediaElement.prototype.play;
+      HTMLMediaElement.prototype.play = function () {
+        if (tapped) return play.call(this);
+        return Promise.reject(new DOMException('Not allowed', 'NotAllowedError'));
+      };
+    });
+    await page.goto('/');
+    await page.locator('#jsonport-tour').scrollIntoViewIfNeeded();
+    await page.getByRole('button', { name: 'Play', exact: true }).click();
+    await expect.poll(() => time(page)).toBeGreaterThan(0.3);
+  });
+
   test('stays still until asked when motion is reduced', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/');
