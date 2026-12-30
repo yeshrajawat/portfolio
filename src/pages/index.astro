@@ -11,6 +11,8 @@ import Base from '@/layouts/Base.astro';
 import { getPublishedPosts } from '@/lib/posts';
 
 const posts = await getPublishedPosts();
+/** The featured post first, then the newest. */
+const homepagePosts = [...posts].sort((a, b) => Number(b.data.featured) - Number(a.data.featured)).slice(0, 3);
 const structuredData = {
   '@context': 'https://schema.org',
   '@type': 'Person',
@@ -41,7 +43,7 @@ const structuredData = {
             </a>
           )}
         </div>
-        <LatestPosts posts={posts.slice(0, 3)} />
+        <LatestPosts posts={homepagePosts} />
       </section>
     )
   }

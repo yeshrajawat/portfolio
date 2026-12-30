@@ -12,7 +12,15 @@ const { posts } = Astro.props;
 const colours = ['bg-accent-field text-white', 'bg-panel', 'bg-ink text-ground'];
 ---
 
-<ul class="grid grid-cols-[repeat(auto-fill,minmax(min(21rem,100%),1fr))] gap-3 lg:gap-4">
+{/* Four small tiles in a row on a laptop, or three when that fills every row. */}
+<ul
+  class:list={[
+    'grid gap-3 lg:gap-4',
+    posts.length % 3 === 0
+      ? 'grid-cols-[repeat(auto-fill,minmax(min(21rem,100%),1fr))]'
+      : 'grid-cols-[repeat(auto-fill,minmax(min(17rem,100%),1fr))]',
+  ]}
+>
   {
     posts.map(({ id, data }, index) => (
       <li
