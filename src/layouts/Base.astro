@@ -7,9 +7,6 @@ import Header from '@/components/Header.astro';
 import Seo from '@/components/Seo.astro';
 
 type Props = ComponentProps<typeof Seo>;
-
-// Lets the deploy job confirm that the new version is the one being served.
-const commit = process.env.GITHUB_SHA ?? 'local';
 ---
 
 <!doctype html>
@@ -22,7 +19,6 @@ const commit = process.env.GITHUB_SHA ?? 'local';
     <link rel="preload" as="font" type="font/woff2" href={fontUrl} crossorigin />
     <link rel="alternate" type="application/rss+xml" title="Yesh Rajawat's blog" href="/rss.xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <meta name="commit" content={commit} />
   </head>
   <body>
     <Header />

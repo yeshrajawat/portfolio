@@ -13,13 +13,12 @@ export function toolIcon(name: string) {
 /** Tools that posts mention but the tools section doesn't list. */
 const extra = [
   { name: 'macOS', icon: 'apple' },
-  { name: 'GitHub', icon: 'github' },
 ];
 const byName = new Map([...toolGroups.flatMap(({ tools }) => tools), ...extra].map((tool) => [tool.name, tool.icon]));
 
 const black = '#141414';
 
-/** Logo colours. Logos not listed are black, as Apple's and GitHub's are. */
+/** Logo colours. Logos not listed are black, as Apple's is. */
 const colours: Record<string, string> = {
   activedirectory: '#0078d4',
   claude: '#d97757',

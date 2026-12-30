@@ -7,7 +7,7 @@ summary:
   result: The first version was ready in about a minute. Using it turned a sticky note into a list that reminds me it's there.
 cover: ../../assets/floatnote.png
 project: FloatNote
-tags: [Claude Code, Swift, macOS, GitHub]
+tags: [Claude Code, Swift, macOS]
 ---
 
 ## Background

@@ -7,7 +7,7 @@ export interface Quote {
   role: string;
 }
 
-/** The first one is shown largest. */
+/** The first one stands out in a contrasting colour. */
 export const quotes: Quote[] = [
   {
     text: 'I’ve had the opportunity to work with Yesh, who consistently delivers clean, reliable, and scalable Java solutions. He excels at client communication, understanding business needs, and ensuring timely delivery, effectively bridging the gap between technical teams and clients.',
