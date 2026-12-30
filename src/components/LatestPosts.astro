@@ -1,10 +1,11 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
 import ProjectIcon from './ProjectIcon.astro';
 import Tags from './Tags.astro';
 
 interface Props {
-  /** Newest first. The first one is shown largest. */
+  /** The first one is shown largest. */
   posts: CollectionEntry<'blog'>[];
 }
 
@@ -15,6 +16,7 @@ const { posts } = Astro.props;
   {
     posts.map(({ id, data }, index) => {
       const lead = index === 0;
+      const cover = lead && posts.length > 1 ? data.cover : undefined;
       const parts = [
         ['Problem', data.summary.problem],
         ['What I did', data.summary.action],
@@ -26,6 +28,7 @@ const { posts } = Astro.props;
             'flex flex-col justify-between gap-[clamp(0.75rem,2.6svh,2rem)] rounded-[1.25rem] p-[clamp(1.25rem,min(2.4vw,3.4svh),2.75rem)]',
             lead ? 'bg-accent-field text-white' : 'bg-surface',
             lead && posts.length > 2 && 'lg:row-span-2',
+            cover && 'overflow-hidden pb-0!',
           ]}
         >
           <div class="flex flex-col gap-[clamp(1rem,3svh,1.75rem)]">
@@ -34,10 +37,10 @@ const { posts } = Astro.props;
                 'display flex items-center justify-between gap-[0.3em]',
                 lead
                   ? 'text-[clamp(2.25rem,min(5.6vw,10svh),6rem)]'
-                  : 'text-[clamp(1.5rem,min(2.4vw,3.6svh),2.5rem)] leading-[1.05]!',
+                  : 'text-[clamp(1.5rem,min(2.4vw,3.4svh),2.5rem)] leading-[1.05]!',
               ]}
             >
-              <h3 class="max-w-[16ch]">{data.title}</h3>
+              <h3 class:list={[lead ? 'max-w-[16ch]' : 'max-w-[20ch]']}>{data.title}</h3>
               {data.project && <ProjectIcon project={data.project} />}
             </div>
             {lead && <Tags tags={data.tags} />}
@@ -65,6 +68,18 @@ const { posts } = Astro.props;
               Read the post
             </a>
           </div>
+          {/* Fills the space left in the tile, and runs off its right and bottom edges. */}
+          {cover && (
+            <div class="relative -mr-[clamp(1.25rem,min(2.4vw,3.4svh),2.75rem)] min-h-44 grow lg:min-h-0">
+              <Image
+                src={cover}
+                alt=""
+                widths={[480, 800, 1200, 1600]}
+                sizes="(min-width: 64rem) 58vw, 92vw"
+                class="absolute inset-0 size-full rounded-tl-xl object-cover object-left-top"
+              />
+            </div>
+          )}
         </li>
       );
     })

@@ -7,7 +7,8 @@ summary:
   result: All the tools are under one roof, and nothing you paste is uploaded. I also found that Format was silently changing large numbers, so I rebuilt it.
 cover: ../../assets/blog/jsonport-mask.png
 project: JSONPort
-tags: [React, JavaScript, Claude Code]
+featured: true
+tags: [React, JavaScript]
 ---
 
 ## Background

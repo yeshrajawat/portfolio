@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 442" width="560" height="442" font-family="system-ui, sans-serif" font-size="20" text-anchor="middle">
+  <rect width="560" height="442" rx="14" fill="#141414" />
+  <text x="145" y="42" font-size="24" font-weight="700" fill="#ffffff">Before</text>
+  <rect x="20" y="66" width="250" height="88" rx="10" fill="#26292c" />
+  <text x="145" y="104" font-weight="700" fill="#ffffff">Domain</text><text x="145" y="132" fill="#ffffff">renewed at Hostinger</text>
+  <path d="M145 164v26m-8-8 8 8 8-8" fill="none" stroke="#ff4b1f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="20" y="200" width="250" height="88" rx="10" fill="#26292c" />
+  <text x="145" y="238" font-weight="700" fill="#ffffff">Nameservers</text><text x="145" y="266" fill="#ffffff">Hostinger</text>
+  <path d="M145 298v26m-8-8 8 8 8-8" fill="none" stroke="#ff4b1f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="20" y="334" width="250" height="88" rx="10" fill="none" stroke="#8b9096" stroke-width="2" stroke-dasharray="7 6" />
+  <text x="145" y="372" font-weight="700" fill="#ffffff">Hosting plan</text><text x="145" y="400" fill="#ffffff">paid every year</text>
+  <text x="415" y="42" font-size="24" font-weight="700" fill="#ffffff">Now</text>
+  <rect x="290" y="66" width="250" height="88" rx="10" fill="#26292c" />
+  <text x="415" y="104" font-weight="700" fill="#ffffff">Domain</text><text x="415" y="132" fill="#ffffff">still at Hostinger</text>
+  <path d="M415 164v26m-8-8 8 8 8-8" fill="none" stroke="#ff4b1f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="290" y="200" width="250" height="88" rx="10" fill="#26292c" />
+  <text x="415" y="238" font-weight="700" fill="#ffffff">Nameservers</text><text x="415" y="266" fill="#ffffff">Cloudflare</text>
+  <path d="M415 298v26m-8-8 8 8 8-8" fill="none" stroke="#ff4b1f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="290" y="334" width="250" height="88" rx="10" fill="#c92c06" />
+  <text x="415" y="372" font-weight="700" fill="#ffffff">Static hosting</text><text x="415" y="400" fill="#ffffff">free</text>
+</svg>
