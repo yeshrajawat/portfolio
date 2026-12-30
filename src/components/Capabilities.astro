@@ -30,8 +30,8 @@ const items = [
   },
   {
     id: 'ai',
-    name: 'With AI agents',
-    detail: 'I built LidAwake with Claude Code and shipped five releases in about a day.',
+    name: 'With Claude Code',
+    detail: 'I built LidAwake with Claude Code, then found a timer bug its simulated test had missed and fixed it in version 1.3.',
     link: aiPost
       ? { label: 'Read how', href: `/blog/${aiPost.id}/` }
       : { label: 'See the code', href: 'https://github.com/yeshrajawat/LidAwake' },
@@ -39,8 +39,9 @@ const items = [
   },
 ];
 
-/** LidAwake's releases, 26 and 27 December 2026. */
+/** LidAwake's releases. The timer works in the filled ones. */
 const releases = ['1.0', '1.1', '1.2', '1.3', '1.4'];
+const firstFixed = releases.indexOf('1.3');
 ---
 
 <section class="band page flex flex-col gap-[clamp(1.25rem,3.5svh,2.25rem)] bg-surface" aria-labelledby="build-title">
@@ -88,7 +89,7 @@ const releases = ['1.0', '1.1', '1.2', '1.3', '1.4'];
                   <span
                     class:list={[
                       'display relative grid size-[clamp(3rem,min(6.5vw,11svh),6rem)] place-items-center rounded-full border-[6px] border-line text-[clamp(1rem,min(2vw,3.4svh),1.875rem)]',
-                      index === releases.length - 1 ? 'bg-line text-[#141414]' : 'bg-night',
+                      index >= firstFixed ? 'bg-line text-[#141414]' : 'bg-night',
                     ]}
                   >
                     {release}

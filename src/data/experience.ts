@@ -38,7 +38,7 @@ export const experience: TimelineEntry[] = [
     current: false,
     results: [
       { headline: '98% to 5%', detail: 'CPU use, after moving a Java service to .NET Core' },
-      { headline: 'Automatic', detail: 'OneDrive handover when someone leaves' },
+      { headline: 'File handover', detail: 'OneDrive files are handed over automatically when someone leaves' },
     ],
   },
   {

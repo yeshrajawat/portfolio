@@ -7,7 +7,7 @@ summary:
   result: Five releases in about a day. The timer in the first three never switched off, and I only found out by using the app.
 cover: ../../assets/lidawake.png
 project: LidAwake
-tags: [Claude Code, Swift, macOS, GitHub]
+tags: [Claude Code, Swift, macOS]
 ---
 
 ## Background

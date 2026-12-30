@@ -2,9 +2,13 @@
 import { Image } from 'astro:assets';
 import JsonportTour from './JsonportTour.astro';
 import { products } from '@/data/products';
+import { getPublishedPosts } from '@/lib/posts';
 
 const featured = products.find((product) => product.featured)!;
-const others = products.filter((product) => !product.featured);
+const posts = await getPublishedPosts();
+const others = products
+  .filter((product) => !product.featured)
+  .map((product) => ({ ...product, post: posts.find(({ data }) => data.project === product.name) }));
 const panels = ['bg-panel', 'bg-surface'];
 ---
 
@@ -39,7 +43,7 @@ const panels = ['bg-panel', 'bg-surface'];
       others.map((product, index) => (
         <article
           class:list={[
-            'band page flex flex-col items-center justify-center gap-8',
+            'band page flex flex-col items-center justify-center gap-6 md:gap-8',
             panels[index % panels.length],
           ]}
         >
@@ -51,7 +55,13 @@ const panels = ['bg-panel', 'bg-surface'];
             {/* Room for two lines, so the pictures line up side by side. */}
             <p class="md:min-h-[2lh]">{product.description}</p>
             <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
-              <a href={product.primary.href} target="_blank" rel="noopener" class="button bg-ink text-ground">
+              {/* A Mac download is no use on a phone, so the post comes first there. */}
+              {product.post && (
+                <a href={`/blog/${product.post.id}/`} class="button bg-ink text-ground md:hidden" aria-label={`See how ${product.name} works`}>
+                  See how it works
+                </a>
+              )}
+              <a href={product.primary.href} target="_blank" rel="noopener" class:list={['button bg-ink text-ground', product.post && 'max-md:hidden']}>
                 {product.primary.label}
               </a>
               <a href={product.source} target="_blank" rel="noopener" class="text-link" aria-label={`Source code for ${product.name}`}>
@@ -64,7 +74,7 @@ const panels = ['bg-panel', 'bg-surface'];
             alt={product.imageAlt!}
             widths={[330, 535, 792]}
             sizes="(min-width: 64rem) 32rem, 92vw"
-            class="aspect-[11/12] h-auto w-full max-w-[min(32rem,(100svh-22.5rem)*0.9)] rounded-xl object-cover"
+            class="aspect-[16/9] h-auto w-full rounded-xl object-cover object-top md:aspect-[11/12] md:max-w-[min(32rem,(100svh-22.5rem)*0.9)]"
           />
         </article>
       ))

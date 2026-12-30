@@ -134,6 +134,21 @@ test('makes each homepage section one screen long', async ({ page }) => {
   }
 });
 
+test('brings the menu back when scrolling up', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const menu = page.getByRole('navigation', { name: 'Main' });
+  for (const [width, height] of [[390, 844], [1280, 720]]) {
+    await page.setViewportSize({ width, height });
+    await page.goto('/');
+    await page.evaluate(() => scrollTo(0, 2500));
+    await expect(menu).not.toBeInViewport();
+    await page.evaluate(() => scrollTo(0, 2300));
+    await expect(menu).toBeInViewport({ ratio: 1 });
+    await menu.getByRole('link', { name: 'Projects' }).click();
+    await expect(menu).not.toBeInViewport();
+  }
+});
+
 test.describe('JSONPort tour', () => {
   test.beforeEach(async ({ page }) => {
     const plays = await page.evaluate(() =>

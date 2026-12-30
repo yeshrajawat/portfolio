@@ -2,7 +2,7 @@
 import { site } from '@/data/site';
 ---
 
-<section class="band grid min-h-[calc(100svh-7.75rem)] content-center items-center gap-x-8 gap-y-6 sm:min-h-[calc(100svh-4.75rem)] lg:grid-cols-[1fr_auto]">
+<section class="band grid content-center items-center gap-x-8 gap-y-6 lg:min-h-[calc(100svh-4.75rem)] lg:grid-cols-[1fr_auto]">
   <h1 class="display lg:col-span-full mb-[clamp(0.5rem,3svh,2rem)] text-hero lg:text-hero-wide leading-[0.95]! tracking-[-0.045em]!">
     {site.headline.map((line) => <span class="block">{line} </span>)}
   </h1>
@@ -16,6 +16,6 @@ import { site } from '@/data/site';
         </a>
       )
     }
-    <a href="#projects" class="button bg-surface text-ink">Try my tools</a>
+    <a href="#experience" class="button bg-surface text-ink">See my work</a>
   </div>
 </section>

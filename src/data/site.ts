@@ -10,7 +10,7 @@ export const site = {
   /** One entry per line. Narrow screens may wrap a line again. */
   headline: ['I build', 'backend systems, web apps', 'and Mac tools.'],
   intro:
-    'Software engineer working in Java, Spring Boot, C# and React. I use AI agents to build and ship faster.',
+    'Software engineer at RoboMQ with 3+ years in Java, Spring Boot and C#. I cut one service’s CPU use from 98% to 5%, and I build my own tools with Claude Code.',
   /** Set CONTACT_EMAIL in .env, or as a GitHub Actions variable. */
   email: (import.meta.env.CONTACT_EMAIL as string | undefined) || null,
   linkedin: 'https://www.linkedin.com/in/yesh-rajawat',

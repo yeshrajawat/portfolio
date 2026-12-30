@@ -24,15 +24,15 @@ const tiles = [
       toolGroups.map(({ name, tools }, group) => (
         <div
           class:list={[
-            'flex flex-col justify-between gap-6 rounded-[1.25rem] p-[clamp(1.125rem,min(1.6vw,2.6svh),2rem)]',
+            'flex flex-col justify-between gap-4 rounded-[1.25rem] p-[clamp(1.125rem,min(1.6vw,2.6svh),2rem)]',
             tiles[group],
           ]}
         >
           <h3 class="display text-[clamp(1.375rem,min(1.9vw,3.4svh),2.25rem)] leading-none!">{name}</h3>
-          <ul class="grid grow auto-cols-fr grid-cols-3 content-center gap-x-2 gap-y-6 xl:grid-flow-col xl:grid-cols-none">
+          <ul class="flex flex-wrap gap-x-5 gap-y-3 md:grid md:grow md:auto-cols-fr md:grid-cols-3 md:content-center md:gap-x-2 md:gap-y-6 xl:grid-flow-col xl:grid-cols-none">
             {tools.map((tool, index) => (
-                <li class="tool flex flex-col only:col-span-full xl:only:col-span-1 items-center gap-3 text-center" style={`--i: ${index}`}>
-                  <ToolLogo icon={tool.icon} class="size-[clamp(2.75rem,min(4.8vw,9svh),6rem)]" />
+                <li class="tool flex items-center gap-2.5 md:flex-col md:gap-3 md:text-center md:only:col-span-full xl:only:col-span-1" style={`--i: ${index}`}>
+                  <ToolLogo icon={tool.icon} class="size-9 md:size-[clamp(2.75rem,min(4.8vw,9svh),6rem)]" />
                   <span class="text-[clamp(0.9375rem,1.15vw,1.25rem)] leading-tight font-bold xl:min-h-[2lh]">{tool.name}</span>
                 </li>
             ))}

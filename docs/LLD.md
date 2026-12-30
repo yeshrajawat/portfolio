@@ -74,7 +74,7 @@ flowchart TD
 | Component | Input | Notes |
 |---|---|---|
 | `Seo` | `title`, `description`, `image?`, `type?` | Title, description, canonical link, preview tags |
-| `Header` | none | Skip link, logo with name, and links that work from any page (`/#projects`) |
+| `Header` | none | Skip link, logo with name, and links that work from any page (`/#projects`). It comes back when the visitor scrolls up |
 | `Hero` | `site` | The page's only `h1`, plus Contact me, Download CV and Try my tools |
 | `Capabilities` | none | Four tiles, each with a picture of real work and a link to it |
 | `Products` | `products` | The Projects section. JSONPort has its own screen. LidAwake and FloatNote sit side by side on the next. |
@@ -85,11 +85,11 @@ flowchart TD
 | `PostList` | `posts` | Every post as a tile, on the blog page. |
 | `PostSummary` | `summary` | Problem, what I did, result |
 | `Tools` | `tools` | Icons in groups, all visible at once. They grow in with the scroll |
-| `Quotes` | `quotes` | Full quotes shown together, not in a carousel. The first is largest, and each has a highlighted phrase |
+| `Quotes` | `quotes` | Full quotes shown together, not in a carousel. The first has a contrasting colour, and each has a highlighted phrase |
 | `Contact` | `site` | Email, LinkedIn, GitHub and logo |
 | `CopyEmail` | `email` | Copies the address |
 
-Only `JsonportTour` and `CopyEmail` use JavaScript. Every homepage section is at least one screen tall (`.page`), and grows when its content needs more, such as Experience on a phone.
+Only `Header`, `JsonportTour` and `CopyEmail` use JavaScript. On wide screens every homepage section except Quotes is at least one screen tall (`.page`), and grows when its content needs more. On phones and tablets a section is only as tall as its content.
 
 `JsonportTour` downloads its clip when it scrolls into view, and pauses when it leaves. There is a wide clip and a square one for small screens, 1.7 MB and 1.4 MB. Cloudflare doesn't serve parts of a file, which Safari needs to stream video, so the clip is fetched whole and played from memory. Visitors who ask for less motion get stills instead. If the clip can't play, a picture and the list of tools remain. `scripts/record-jsonport.mjs` explains how to record it again.
 

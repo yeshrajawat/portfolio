@@ -16,7 +16,7 @@ const isHome = Astro.url.pathname === '/';
   ]}
 >
   <div class="flex flex-col gap-7 md:max-w-[68%]">
-    <h2 class:list={['display', isHome ? 'text-contact' : 'text-section']}>Hiring for backend or AI work? Get in touch.</h2>
+    <h2 class:list={['display', isHome ? 'text-contact' : 'text-section']}>Hiring for backend work? <span class="block">Get in touch.</span></h2>
     <div class="flex flex-wrap items-center gap-x-6 gap-y-3">
       {
         site.email && (
@@ -32,11 +32,11 @@ const isHome = Astro.url.pathname === '/';
       <a href={site.github} target="_blank" rel="noopener" class="text-link gap-2.5"><GitHubIcon width={24} height={24} aria-hidden="true" />GitHub</a>
     </div>
   </div>
-  <div class="flex items-center justify-center md:grow" aria-hidden="true">
+  <div class="hidden items-center justify-center md:flex md:grow" aria-hidden="true">
     <div
       class:list={[
         'flex aspect-square items-center justify-center rounded-full bg-[#141414]',
-        isHome ? 'w-[min(76vw,20rem)] md:w-[min(26vw,54svh,27rem)]' : 'w-48 md:w-[min(20vw,15rem)]',
+        isHome ? 'w-[min(26vw,54svh,27rem)]' : 'w-[min(20vw,15rem)]',
       ]}
     >
       {/* Raised a little, because a triangle looks low when centred exactly. */}

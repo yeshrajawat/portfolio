@@ -77,9 +77,38 @@
     padding-block: var(--band-y);
   }
 
-  /* A homepage section: one screen long, or longer if its content needs it. */
-  .page {
-    min-height: 100svh;
+  /* A homepage section: one screen long, or longer if its content needs it.
+     On small screens it is only as long as its content. */
+  @media (min-width: 64rem) {
+    .page {
+      min-height: 100svh;
+    }
+  }
+
+  /* The header comes back when the visitor scrolls up. It stays hidden on the way
+     down, so it never covers the top of a section. Header.astro sets data-hidden. */
+  .site-header[data-sticky] {
+    position: sticky;
+    z-index: 5;
+    top: 0;
+    transition: translate 0.2s;
+  }
+
+  .site-header[data-hidden]:not(:has(:focus-visible)) {
+    translate: 0 -100%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .site-header[data-sticky] {
+      transition: none;
+    }
+  }
+
+  /* On phones the menu is on its own row, and only that row comes back. */
+  @media (width < 40rem) {
+    .site-header[data-sticky] {
+      top: -3.5rem;
+    }
   }
 
   /* The JSONPort recording. Its width follows the height left on the screen. */

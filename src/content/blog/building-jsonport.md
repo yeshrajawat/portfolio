@@ -4,10 +4,10 @@ published: 2026-12-30T12:00:00Z
 summary:
   problem: I work with JSON, XML and tokens every day, and the tools for them were spread over many websites. I wanted one place.
   action: I built JSONPort, starting with a formatter and adding a tool at a time. Then I checked every tool again with Claude Code.
-  result: All the tools are under one roof, and nothing you paste is uploaded. The check found that Format was changing the data, so I fixed it.
+  result: All the tools are under one roof, and nothing you paste is uploaded. I also found that Format was silently changing large numbers, so I rebuilt it.
 cover: ../../assets/blog/jsonport-mask.png
 project: JSONPort
-tags: [React, JavaScript, Claude Code, GitHub]
+tags: [React, JavaScript, Claude Code]
 ---
 
 ## Background
