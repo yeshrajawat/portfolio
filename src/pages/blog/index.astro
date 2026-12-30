@@ -1,14 +1,30 @@
 ---
 import PostList from '@/components/PostList.astro';
 import Base from '@/layouts/Base.astro';
+import { site } from '@/data/site';
 import { getPublishedPosts } from '@/lib/posts';
 
 const posts = await getPublishedPosts();
+const absolute = (path: string) => new URL(path, Astro.site).href;
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'Blog',
+  name: 'How I built things',
+  url: absolute('/blog/'),
+  author: { '@type': 'Person', name: site.name, url: absolute('/') },
+  blogPost: posts.map(({ id, data }) => ({
+    '@type': 'BlogPosting',
+    headline: data.title,
+    url: absolute(`/blog/${id}/`),
+    datePublished: data.published.toISOString(),
+  })),
+};
 ---
 
 <Base
-  title="Blog | Yesh Rajawat"
-  description="How Yesh Rajawat built things: a short summary of each project, and the detail behind it."
+  title="Blog: apps, tools and Claude Code | Yesh Rajawat"
+  description="How I built JSONPort, LidAwake and FloatNote, how I work with Claude Code, and what went wrong each time. By Yesh Rajawat, software engineer."
+  structuredData={structuredData}
 >
   <section class="band flex flex-col gap-[clamp(1.5rem,4svh,2.5rem)] pt-6!">
     <div class="flex flex-col gap-4">

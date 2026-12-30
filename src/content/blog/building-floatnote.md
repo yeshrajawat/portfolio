@@ -5,7 +5,11 @@ summary:
   problem: I missed the floating note widgets I'd seen on Windows. I wanted one on my Mac that also reminds me what I have to do.
   action: I built one with Claude Code. I used each version, said what was missing, and Claude wrote the Swift.
   result: The first version was ready in about a minute. Using it turned a sticky note into a list that reminds me it's there.
+seo:
+  title: "How I built a Mac sticky note app in Swift"
+  description: "I built FloatNote, a floating to-do list for Mac, with Claude Code. The design, what the first version got wrong, and what I'd do differently."
 cover: ../../assets/floatnote.png
+share: ../../assets/blog/floatnote-share.png
 project: FloatNote
 tags: [Claude Code, Swift, macOS]
 ---

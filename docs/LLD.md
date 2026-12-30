@@ -84,6 +84,7 @@ flowchart TD
 | `ToolLogo` | `icon`, `class` | A tool's logo in its own colour on a small square, used by `Tools` and `Tags` |
 | `PostList` | `posts` | Every post as a tile, on the blog page. |
 | `PostSummary` | `summary` | Problem, what I did, result |
+| `PostContents` | `headings` | The post's main headings beside the text on wide screens. Marks the one being read |
 | `Tools` | `tools` | Icons in groups, all visible at once. They grow in with the scroll |
 | `Quotes` | `quotes` | Full quotes shown together, not in a carousel. The first has a contrasting colour, and each has a highlighted phrase |
 | `Contact` | `site` | Email, LinkedIn, GitHub and logo |
@@ -156,12 +157,23 @@ const blog = defineCollection({
       action: z.string().max(240),
       result: z.string().max(240),
     }),
+    /** What search results and shared links show. Write it with the words people would search for. */
+    seo: z.object({
+      /** " | Yesh Rajawat" is added after it, and Google cuts titles at about 60 characters. */
+      title: z.string().min(15).max(45),
+      description: z.string().min(70).max(160),
+    }),
     tags: z.array(z.string()).min(1).max(5),
     /** Product name from src/data/products.ts. Its icon is shown beside the title. */
     project: z.string().optional(),
+    /** Puts the post in the large tile on the homepage, ahead of newer ones. */
+    featured: z.boolean().default(false),
+    // Hides a post from the site only. The file is still public on GitHub.
     draft: z.boolean().default(false),
-    /** The picture on the post's tile on the blog page. */
-    cover: image().optional(),
+    /** Shown at the top of the post, on its tile on the blog page and when its link is shared. */
+    cover: image(),
+    /** For shared links, if the cover is smaller than 1200 x 630 or doesn't work cut to that shape. */
+    share: image().optional(),
   }),
 });
 
@@ -169,12 +181,13 @@ export const collections = { blog };
 ```
 
 - The file name becomes the address: `building-jsonport.md` is served at `/blog/building-jsonport/`.
-- `summary` is written once. The post shows all of it. The blog page, page description and feed use `summary.problem`; the homepage uses the result for its largest tile.
+- `summary` is written once. The post shows all of it. The blog page and feed use `summary.problem`; the homepage uses the result for its largest tile.
 - A missing or overlong field fails the build and names the file.
+- `seo` holds the title and description for search results. [`post-template.md`](post-template.md) explains every field: copy it to start a post.
 - `draft: true` hides a post from the built site, but **the file is still public on GitHub**. Unapproved drafts stay out of the repository.
 - One helper, `getPublishedPosts()`, removes drafts and sorts by date. Every page and the feed use it.
 
-On wide screens headings run the full width and the text sits in two columns below them. The page shows no dates; `published` sets the order and is used in the feed and structured data.
+Each post opens with a cover: title and picture on red, with the summary below. On wide screens the main headings stay beside the text, and from 1600px the text runs in two columns. The page shows no dates; `published` sets the order and is used in the feed and structured data.
 
 Links to other sites in a post open in a new tab automatically (`astro.config.mjs`).
 
@@ -222,8 +235,8 @@ Archivo Variable, with system fonts as fallback. Headings use weight 800 and wid
 | Homepage headline | `clamp(38px, 5.1vw, 112px)`. On wide screens, as large as fits before the "Contact me" button |
 | Section heading | `clamp(40px, 7vw, 92px)` |
 | Timeline marker | `clamp(56px, min(5vw, 8svh), 88px)` |
-| Post title | `clamp(36px, 5vw, 64px)` |
-| Post text | 18px, at most 68 characters a line |
+| Post title | `clamp(36px, 5.1vw, 104px)`, limited by the screen height |
+| Post text | 19 to 24px, filling the width beside the contents list |
 
 Sizes use `rem` equivalents in code, so they follow the visitor's text size setting.
 
@@ -272,8 +285,10 @@ No JavaScript is involved, and text is never hidden while waiting for an animati
 ## 7. Search and sharing
 
 - Unique title and description on every page, with a canonical link
-- Open Graph and Twitter tags, with a 1200 × 630 preview image
-- `Person` structured data on the homepage and `BlogPosting` on posts
+- Open Graph and Twitter tags, with a 1200 × 630 preview image, checked by the tests
+- `Person` structured data on the homepage, `Blog` on the blog page, and `BlogPosting` with `BreadcrumbList` on posts
+- Each post has its own search title and description (`seo`), and a 1200 x 630 sharing picture cut from its cover
+- "Read next" links each post to the two that share the most tags with it
 - `sitemap-index.xml`, `rss.xml` and `robots.txt`
 - `site` set to `https://yeshrajawat.com`, and `trailingSlash: 'always'` so each page has one address
 

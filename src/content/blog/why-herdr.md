@@ -5,6 +5,9 @@ summary:
   problem: With several Claude sessions open, every terminal tab looked the same. I couldn't see which one needed me.
   action: I moved them into Herdr, a free app made for running coding agents. Each project has its own space and each task has its own tab.
   result: One sidebar shows what every session is doing. They keep running when I close the window, and I can check on them from my phone.
+seo:
+  title: "Herdr vs terminal: running Claude Code"
+  description: "Why I run several Claude Code sessions in Herdr instead of terminal tabs, how to get started in minutes, and who doesn't need it."
 cover: ../../assets/blog/herdr-tabs.png
 tags: [Herdr, Claude Code, macOS]
 ---

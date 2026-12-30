@@ -1,0 +1,46 @@
+---
+import type { MarkdownHeading } from 'astro';
+
+interface Props {
+  headings: MarkdownHeading[];
+}
+
+const sections = Astro.props.headings.filter(({ depth }) => depth === 2);
+---
+
+{/* Wide screens only: a phone has no room beside the text. */}
+<nav aria-label="In this post" class="post-contents sticky top-26 hidden self-start lg:block">
+  <ol>
+    {
+      sections.map(({ slug, text }) => (
+        <li>
+          <a
+            href={`#${slug}`}
+            class="block border-l-3 border-panel py-2 pl-4 text-[1.0625rem] leading-tight font-semibold text-muted hover:text-ink aria-[current]:border-line aria-[current]:text-ink"
+          >
+            {text}
+          </a>
+        </li>
+      ))
+    }
+  </ol>
+</nav>
+
+<script>
+  // Marks the section being read. Without JavaScript the links still work.
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.post-contents a')];
+  const headings = links.map((link) => document.getElementById(decodeURIComponent(link.hash.slice(1)))!);
+
+  const mark = () => {
+    const passed = headings.filter((heading) => heading.getBoundingClientRect().top < innerHeight * 0.35);
+    const current = Math.max(0, passed.length - 1);
+    links.forEach((link, index) => {
+      if (index === current) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    });
+  };
+
+  addEventListener('scroll', mark, { passive: true });
+  addEventListener('resize', mark);
+  mark();
+</script>

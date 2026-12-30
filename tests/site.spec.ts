@@ -45,7 +45,7 @@ for (const path of pages) {
 
     test('does not scroll sideways', async ({ page }) => {
       await page.goto(path);
-      for (const width of [360, 768, 1280]) {
+      for (const width of [360, 768, 1280, 1920]) {
         await page.setViewportSize({ width, height: 800 });
         const overflow = await page.evaluate(() => {
           const limit = document.documentElement.clientWidth;
@@ -94,6 +94,60 @@ for (const path of pages) {
     });
   });
 }
+
+const posts = pages.filter((path) => /^\/blog\/.+/.test(path));
+
+test('gives every page its own title and description for search results', async ({ page }) => {
+  const seen = new Set<string>();
+  for (const path of pages.filter((path) => path !== '/404.html')) {
+    await page.goto(path);
+    const title = await page.title();
+    const description = await page.locator('meta[name="description"]').getAttribute('content');
+    expect(title.length, title).toBeLessThanOrEqual(60);
+    expect(description!.length, path).toBeLessThanOrEqual(160);
+    expect(seen.has(title) || seen.has(description!), `${path} repeats another page`).toBe(false);
+    seen.add(title).add(description!);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://yeshrajawat.com${path}`);
+  }
+});
+
+for (const path of posts) {
+  test(`describes ${path} to search engines and shared links`, async ({ page, request }) => {
+    await page.goto(path);
+    const image = await page.locator('meta[property="og:image"]').getAttribute('content');
+    const response = await request.get(new URL(image!).pathname);
+    expect(response.headers()['content-type']).toBe('image/jpeg');
+    const size = await page.evaluate(async (src) => {
+      const picture = new Image();
+      picture.src = src;
+      await picture.decode();
+      return [picture.naturalWidth, picture.naturalHeight];
+    }, new URL(image!).pathname);
+    expect(size).toEqual([1200, 630]);
+
+    const data = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent())!);
+    const [article, breadcrumbs] = data['@graph'];
+    expect(article).toMatchObject({ '@type': 'BlogPosting', image, headline: await page.locator('h1').innerText() });
+    expect(breadcrumbs.itemListElement).toHaveLength(3);
+
+    const missing = await page.$$eval('.prose img', (all) => all.filter((img) => !img.getAttribute('alt')).length);
+    expect(missing, 'pictures without a description').toBe(0);
+    await expect(page.getByRole('complementary', { name: 'Read next' }).getByRole('link')).toHaveCount(2);
+  });
+}
+
+test('marks the section being read in the contents list', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/blog/building-jsonport/');
+  const contents = page.getByRole('navigation', { name: 'In this post' });
+  await expect(contents.locator('[aria-current]')).toHaveText('Background');
+  await contents.getByRole('link', { name: 'What went wrong' }).click();
+  await expect(contents.locator('[aria-current]')).toHaveText('What went wrong');
+  await expect(contents).toBeInViewport({ ratio: 1 });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(contents).toBeHidden();
+});
 
 test('shows the main content without JavaScript', async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });

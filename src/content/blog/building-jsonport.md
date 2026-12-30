@@ -5,6 +5,9 @@ summary:
   problem: I work with JSON, XML and tokens every day, and the tools for them were spread over many websites. I wanted one place.
   action: I built JSONPort, starting with a formatter and adding a tool at a time. Then I checked every tool again with Claude Code.
   result: All the tools are under one roof, and nothing you paste is uploaded. I also found that Format was silently changing large numbers, so I rebuilt it.
+seo:
+  title: "Building JSONPort, a private JSON formatter"
+  description: "How I built JSONPort, a JSON formatter that runs in your browser and uploads nothing, and the bug that silently changed large numbers."
 cover: ../../assets/blog/jsonport-mask.png
 project: JSONPort
 featured: true
