@@ -24,7 +24,7 @@
   --text-section: clamp(2.5rem, min(7vw, 13svh), 6.5rem);
   --text-marker: clamp(3.5rem, min(5vw, 8svh), 5.5rem);
   --text-product: clamp(2.125rem, 4.4vw, 3.5rem);
-  --text-post: clamp(2.25rem, 5vw, 4rem);
+  --text-post: clamp(2.25rem, min(5.1vw, 10.5svh), 6.5rem);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -326,26 +326,88 @@
     }
   }
 
-  /* The detailed part of a blog post. Headings run the full width, with the text
-     in two columns below them on wide screens. Blocks only have a bottom margin,
-     so both columns start at the same height. */
-  .prose {
-    font-size: clamp(1.1875rem, 1.45vw, 1.625rem);
-    line-height: 1.6;
+  /* The top of a blog post: title and picture on red, then the summary.
+     On wide screens it fills the first screen, under the 4.75rem header. */
+  .post-cover {
+    --edge: clamp(1rem, 3.5vw, 3rem);
+    display: grid;
+    background: var(--color-accent-field);
+    color: #ffffff;
+  }
+
+  .post-cover-title {
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+    padding: 1.25rem var(--edge) 2rem;
+  }
+
+  /* Runs off the right edge. It never sits behind the title: covers are screenshots,
+     and their own text would make the title hard to read. */
+  .post-cover-picture {
+    position: relative;
+    height: 13rem;
+    margin-left: var(--edge);
+  }
+
+  .post-cover-summary {
+    padding: 1.75rem var(--edge) 2.25rem;
+    background: #141414;
   }
 
   @media (min-width: 64rem) {
-    .prose {
-      columns: 2;
-      column-gap: clamp(2.5rem, 4vw, 5rem);
+    .post-cover {
+      grid-template: 1fr auto / minmax(0, 1.08fr) minmax(0, 1fr);
+      min-height: calc(100svh - 4.75rem);
     }
 
-    .prose :is(h2, h3) {
+    .post-cover-title {
+      position: relative;
+      justify-content: center;
+      gap: clamp(1.5rem, 4svh, 2.5rem);
+      padding: 4.5rem 2rem 2.5rem var(--edge);
+    }
+
+    .post-cover-picture {
+      height: auto;
+      margin: clamp(2rem, 6svh, 4.5rem) 0 0;
+    }
+
+    .post-cover-summary {
+      grid-column: 1 / -1;
+    }
+  }
+
+  /* The detailed part of a blog post. The first paragraph is larger. */
+  .prose {
+    font-size: clamp(1.1875rem, 1.65vw, 1.5rem);
+    line-height: 1.6;
+  }
+
+  .prose > p:first-of-type {
+    font-size: 1.25em;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  /* On very wide screens one column would make the lines too long to read. */
+  @media (min-width: 100rem) {
+    .prose {
+      columns: 2;
+      column-gap: clamp(3rem, 4vw, 5rem);
+      font-size: 1.3125rem;
+    }
+
+    .prose > :is(h2, p:first-of-type) {
       column-span: all;
     }
 
     .prose :is(p, pre, li) {
       break-inside: avoid;
+    }
+
+    .prose :is(h3, p:has(> img), p:has(+ :is(pre, ul, ol))) {
+      break-after: avoid;
     }
   }
 
@@ -362,8 +424,7 @@
   }
 
   .prose h2 {
-    margin-bottom: 1.75rem;
-    font-size: clamp(2.25rem, 5vw, 5.5rem);
+    font-size: clamp(2rem, 3.2vw, 3rem);
     font-weight: 800;
     font-stretch: 112%;
     line-height: 1;
@@ -371,20 +432,18 @@
   }
 
   .prose * + h2 {
-    margin-top: 2.75rem;
-    padding-top: 2.75rem;
-    border-top: 3px solid var(--color-ink);
+    margin-top: 4rem;
   }
 
   .prose h3 {
-    font-size: clamp(1.5rem, 2.2vw, 2.5rem);
+    font-size: clamp(1.375rem, 1.7vw, 1.75rem);
     font-weight: 800;
     line-height: 1.15;
     letter-spacing: -0.02em;
   }
 
   .prose * + h3 {
-    margin-top: 2rem;
+    margin-top: 2.25rem;
   }
 
   .prose h2 + h3 {

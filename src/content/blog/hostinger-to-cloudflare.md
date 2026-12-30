@@ -5,6 +5,9 @@ summary:
   problem: My hosting plan was up for renewal at ₹4,428 a year. My site is just static files, so I was paying for things I never used.
   action: I kept the domain at Hostinger and moved the site to Cloudflare's free plan, connected to GitHub. Claude checked each step with me.
   result: Hosting this site now costs nothing, and it updates itself when I merge a change. The switch took HTTPS down for about five minutes, which you can avoid.
+seo:
+  title: "Move a static site: Hostinger to Cloudflare"
+  description: "Step by step: move a static website from Hostinger to Cloudflare's free plan, keep your domain, and avoid the five minutes of downtime I had."
 cover: ../../assets/blog/cloudflare-nameservers.png
 tags: [Cloudflare, Hostinger, GitHub, Claude Code]
 ---

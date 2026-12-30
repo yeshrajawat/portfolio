@@ -5,6 +5,9 @@ summary:
   problem: Herdr's default look worked, but it didn't match my editor, and I couldn't see my Claude usage or which tab was which task.
   action: I asked Claude to change it. I tried three layouts made by other people, kept one, and then added the small things I was missing.
   result: Tabs are named after their Claude session, my usage is always on screen, and the colours match VS Code. I didn't write the code myself.
+seo:
+  title: "How to customise Herdr with Claude"
+  description: "How I changed Herdr's layout, theme and tabs by asking Claude: the Orca layout, VS Code colours, named tabs and Claude usage on screen."
 cover: ../../assets/blog/herdr-window.png
 tags: [Herdr, Claude Code, macOS]
 ---

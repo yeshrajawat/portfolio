@@ -66,6 +66,6 @@ The tests use your installed copy of Google Chrome.
 | Jobs | `src/data/experience.ts` |
 | Tools | `src/data/tools.ts`, with icons in `src/assets/icons/tools/` |
 | Quotes | `src/data/quotes.ts` |
-| Blog posts | Add a Markdown file to `src/content/blog/`. `project` shows that project's icon, and tags that name a tool show its logo |
+| Blog posts | Copy [`docs/post-template.md`](docs/post-template.md) into `src/content/blog/` and fill it in. `project` shows that project's icon, and tags that name a tool show its logo |
 | Logo colours | `src/lib/icons.ts` |
 | Screenshots above | `docs/screenshots/` |
